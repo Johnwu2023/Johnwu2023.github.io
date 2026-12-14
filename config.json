@@ -16,7 +16,7 @@
     "themeMode": "manual",
     "dayTheme": "light",
     "nightTheme": "dark",
-    "urlMode": "pinyin",
+    "urlMode": "issue",
     "showPostSource": 1,
     "rssSplit": "sentence",
     "bottomText": "From John's Blog",
