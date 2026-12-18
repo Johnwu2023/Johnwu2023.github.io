@@ -17,7 +17,7 @@
     "dayTheme": "light",
     "nightTheme": "dark",
     "urlMode": "issue",
-    "showPostSource": 1,
+    "showPostSource": 0,
     "rssSplit": "sentence",
     "bottomText": "From John's Blog",
     "needComment": 1,
