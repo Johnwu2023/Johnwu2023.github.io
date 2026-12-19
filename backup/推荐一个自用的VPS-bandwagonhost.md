@@ -4,7 +4,7 @@
 > **懒人选购速览：**
 > * 🏆 **高性价比三网优化：** `MEGABOX-PRO`（2核 2G / 2TB / 三网优化 / $45.68/年）
 > * 💰 **入门轻量首选：** `MINIBOX`（1核 0.5G / 500G / CN2 GIA / $27.04/年）
-> * ⚡ **极致低延迟旗舰（现货）：** `Ultra VPS` 系列（香港 / 东京 / 大阪 / 新加坡顶级 CN2 GIA，$89.99/月起）
+> * ⚡ **极致低延迟旗舰（现货）：** `Ultra VPS` 系列（香港 / 东京 / 大阪 / 新加坡顶级 CN2 GIA，$49.99/月起）
 > * 👉 <a href="https://bwh81.net/aff.php?aff=80698" target="_blank" rel="noopener nofollow"><strong>直达搬瓦工官网查看全部实时库存 ↗</strong></a>
 
 ---
@@ -39,11 +39,11 @@ Ultra VPS 是搬瓦工定位最高的旗舰产品线，主打**零妥协的亚�
 
 | 规格档位 | 库存状态 | 可选机房 | 配置 (RAID-10 SSD) | 月流量 / 带宽 | 参考月付 (USD) |
 | :--- | :---: | :--- | :--- | :--- | :--- |
-| **Ultra 40G** | 🟢 有货 | 🇭🇰 香港 / 🇯🇵 东京<br>🇯🇵 大阪 / 🇸🇬 新加坡 | 2核 / 2G / 40G | 500GB @ 1Gbps | **$89.99** · <a href="https://bwh81.net/aff.php?aff=80698" target="_blank" rel="noopener nofollow">购买↗</a> |
-| **Ultra 80G** 🔥 | 🟢 有货 | 🇭🇰 香港 / 🇯🇵 东京<br>🇯🇵 大阪 / 🇸🇬 新加坡 | 4核 / 4G / 80G | 1TB @ 1Gbps | **$155.99** · <a href="https://bwh81.net/aff.php?aff=80698" target="_blank" rel="noopener nofollow">购买↗</a> |
-| **Ultra 160G** | 🟢 有货 | 🇭🇰 香港 / 🇯🇵 东京<br>🇯🇵 大阪 / 🇸🇬 新加坡 | 6核 / 8G / 160G | 2TB @ 1Gbps | **$299.99** · <a href="https://bwh81.net/aff.php?aff=80698" target="_blank" rel="noopener nofollow">购买↗</a> |
-| **Ultra 320G** | 🟢 有货 | 🇭🇰 香港 / 🇯🇵 东京<br>🇯🇵 大阪 / 🇸🇬 新加坡 | 8核 / 16G / 320G | 4TB @ 1Gbps | **$589.99** · <a href="https://bwh81.net/aff.php?aff=80698" target="_blank" rel="noopener nofollow">购买↗</a> |
-| **Ultra 640G** | 🟢 有货 | 🇭🇰 香港 / 🇯🇵 东京<br>🇯🇵 大阪 / 🇸🇬 新加坡 | 10核 / 32G / 640G | 6TB @ 1Gbps | **$989.99** · <a href="https://bwh81.net/aff.php?aff=80698" target="_blank" rel="noopener nofollow">购买↗</a> |
+| **Ultra 40G** | 🟢 有货 | 🇭🇰 香港 / 🇯🇵 东京<br>🇯🇵 大阪 / 🇸🇬 新加坡 | 2核 / 2G / 40G | 500GB @ 1Gbps | **$49.99** · <a href="https://bwh81.net/aff.php?aff=80698" target="_blank" rel="noopener nofollow">购买↗</a> |
+| **Ultra 80G** 🔥 | 🟢 有货 | 🇭🇰 香港 / 🇯🇵 东京<br>🇯🇵 大阪 / 🇸🇬 新加坡 | 4核 / 4G / 80G | 1TB @ 1Gbps | **$86.99** · <a href="https://bwh81.net/aff.php?aff=80698" target="_blank" rel="noopener nofollow">购买↗</a> |
+| **Ultra 160G** | 🟢 有货 | 🇭🇰 香港 / 🇯🇵 东京<br>🇯🇵 大阪 / 🇸🇬 新加坡 | 6核 / 8G / 160G | 2TB @ 1Gbps | **$165.99** · <a href="https://bwh81.net/aff.php?aff=80698" target="_blank" rel="noopener nofollow">购买↗</a> |
+| **Ultra 320G** | 🟢 有货 | 🇭🇰 香港 / 🇯🇵 东京<br>🇯🇵 大阪 / 🇸🇬 新加坡 | 8核 / 16G / 320G | 4TB @ 1Gbps | **$329.99** · <a href="https://bwh81.net/aff.php?aff=80698" target="_blank" rel="noopener nofollow">购买↗</a> |
+| **Ultra 640G** | 🟢 有货 | 🇭🇰 香港 / 🇯🇵 东京<br>🇯🇵 大阪 / 🇸🇬 新加坡 | 10核 / 32G / 640G | 6TB @ 1Gbps | **$549.99** · <a href="https://bwh81.net/aff.php?aff=80698" target="_blank" rel="noopener nofollow">购买↗</a> |
 
 ---
 
