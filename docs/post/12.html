@@ -10,11 +10,15 @@
         let theme = localStorage.getItem("meek_theme") || "light";
         document.documentElement.setAttribute("data-color-mode", theme);
     </script>
-<meta name="description" content="#提升实战兼容性的 3 个关键习惯
-##1. 镜像与路径纯英文无空格： 拷入 Ventoy 分区的 ISO/WIM/IMG 文件名及所在文件夹路径，不要包含中文、空格或特殊符号（例如改为 Win11_24H2.iso、WePE_64.iso）。">
+<meta name="description" content="# 提升实战兼容性的 3 个关键习惯
+## 1. 镜像与路径纯英文无空格：
+> [!TIP]
+>  拷入 Ventoy 分区的 ISO/WIM/IMG 文件名及所在文件夹路径，不要包含中文、空格或特殊符号（例如改为 Win11_24H2.iso、WePE_64.iso）。">
 <meta property="og:title" content="Ventoy常见问题">
-<meta property="og:description" content="#提升实战兼容性的 3 个关键习惯
-##1. 镜像与路径纯英文无空格： 拷入 Ventoy 分区的 ISO/WIM/IMG 文件名及所在文件夹路径，不要包含中文、空格或特殊符号（例如改为 Win11_24H2.iso、WePE_64.iso）。">
+<meta property="og:description" content="# 提升实战兼容性的 3 个关键习惯
+## 1. 镜像与路径纯英文无空格：
+> [!TIP]
+>  拷入 Ventoy 分区的 ISO/WIM/IMG 文件名及所在文件夹路径，不要包含中文、空格或特殊符号（例如改为 Win11_24H2.iso、WePE_64.iso）。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://u.cd/post/12.html">
 <meta property="og:image" content="https://u.cd/avatar.png">
@@ -45,7 +49,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 }
 
 </style>
-<style>html[data-color-mode='light']{background-color:#ffffff!important;background-image:linear-gradient(rgba(0,0,0,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,0.05) 1px,transparent 1px)!important;background-size:24px 24px!important;} html[data-color-mode='dark']{background-color:#0d1117!important;background-image:linear-gradient(rgba(255,255,255,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.05) 1px,transparent 1px)!important;background-size:24px 24px!important;} body{background:transparent!important;} .markdown-body{line-height:1.8;font-size:15.5px;} .markdown-body img{border-radius:8px;cursor:zoom-in;transition:transform 0.2s ease;} .markdown-body pre,.markdown-body .highlight pre{border-radius:10px!important;border:1px solid rgba(128,128,128,0.15);} .toc{position:fixed!important;top:100px!important;right:calc(50% - 620px)!important;width:230px!important;max-height:75vh!important;overflow-y:auto!important;padding:16px!important;border-radius:12px!important;box-shadow:0 4px 20px rgba(0,0,0,0.06)!important;border:1px solid rgba(128,128,128,0.15)!important;} html[data-color-mode='light'] .toc{background:rgba(255,255,255,0.92)!important;backdrop-filter:blur(8px);} html[data-color-mode='dark'] .toc{background:rgba(22,27,34,0.92)!important;backdrop-filter:blur(8px);} @media (max-width:1280px){.toc{right:20px!important;}} @media (max-width:1080px){.toc{display:none!important;}}</style>
+<style>html[data-color-mode='light']{background-color:#ffffff!important;background-image:linear-gradient(rgba(0,0,0,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,0.05) 1px,transparent 1px)!important;background-size:24px 24px!important;} html[data-color-mode='dark']{background-color:#0d1117!important;background-image:linear-gradient(rgba(255,255,255,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.05) 1px,transparent 1px)!important;background-size:24px 24px!important;} body{background:transparent!important;} .markdown-body{line-height:1.8;font-size:15.5px;} .markdown-body img{border-radius:8px;cursor:zoom-in;transition:transform 0.2s ease;} .markdown-body pre,.markdown-body .highlight pre{border-radius:10px!important;border:1px solid rgba(128,128,128,0.15);} .toc{position:fixed!important;top:100px!important;right:calc(50% - 620px)!important;width:230px!important;max-height:75vh!important;overflow-y:auto!important;padding:16px!important;border-radius:12px!important;box-shadow:0 4px 20px rgba(0,0,0,0.06)!important;border:1px solid rgba(128,128,128,0.15)!important;} html[data-color-mode='light'] .toc{background:rgba(255,255,255,0.92)!important;backdrop-filter:blur(8px);} html[data-color-mode='dark'] .toc{background:rgba(22,27,34,0.92)!important;backdrop-filter:blur(8px);} @media (max-width:1280px){.toc{right:20px!important;}} @media (max-width:1080px){.toc{display:none!important;}}</style><style>.markdown-alert{padding:0.5rem 1rem;margin-bottom:1rem;border-left:.25em solid var(--borderColor-default,var(--color-border-default));}.markdown-alert .markdown-alert-title {display:flex;font-weight:var(--base-text-weight-medium,500);align-items:center;line-height:1;}.markdown-alert>:first-child {margin-top:0;}.markdown-alert>:last-child {margin-bottom:0;}</style><style>.markdown-alert.markdown-alert-tip {border-left-color:var(--borderColor-success-emphasis, var(--color-success-emphasis));background-color:var(--color-success-subtle);}.markdown-alert.markdown-alert-tip .markdown-alert-title {color: var(--fgColor-success,var(--color-success-fg));}</style>
 
 
 
@@ -69,13 +73,19 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 </div>
 </div>
     <div id="content">
-<div class="markdown-body" id="postBody"><p>#提升实战兼容性的 3 个关键习惯<br>
-##1. 镜像与路径纯英文无空格： 拷入 Ventoy 分区的 ISO/WIM/IMG 文件名及所在文件夹路径，不要包含中文、空格或特殊符号（例如改为 Win11_24H2.iso、WePE_64.iso）。很多老主板或 Linux 镜像引导失败都是因为路径字符解析异常。<br>
-##2. 首次在开启 Secure Boot 的电脑启动时导入密钥： 第一次在开启安全启动的新电脑上引导时，如果弹出蓝底白字的 MOK Management 界面，属于正常现象。按顺序选择 Enroll key from disk -&gt; VTOYEFI -&gt; ENROLL_THIS_KEY_IN_MOKMANAGER.cer -&gt; Continue -&gt; Yes -&gt; Reboot 即可，同一台机器只需操作一次。<br>
-##3. 遇到个别镜像卡死时切换启动模式： 选中镜像按回车前，可以先按以下快捷键切换底层引导方式：<br>
+<div class="markdown-body" id="postBody"><h1>提升实战兼容性的 3 个关键习惯</h1>
+<h2>1. 镜像与路径纯英文无空格：</h2>
+<div class="markdown-alert markdown-alert-tip"><p class="markdown-alert-title"><svg data-component="Octicon" class="octicon octicon-light-bulb mr-2" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M8 1.5c-2.363 0-4 1.69-4 3.75 0 .984.424 1.625.984 2.304l.214.253c.223.264.47.556.673.848.284.411.537.896.621 1.49a.75.75 0 0 1-1.484.211c-.04-.282-.163-.547-.37-.847a8.456 8.456 0 0 0-.542-.68c-.084-.1-.173-.205-.268-.32C3.201 7.75 2.5 6.766 2.5 5.25 2.5 2.31 4.863 0 8 0s5.5 2.31 5.5 5.25c0 1.516-.701 2.5-1.328 3.259-.095.115-.184.22-.268.319-.207.245-.383.453-.541.681-.208.3-.33.565-.37.847a.751.751 0 0 1-1.485-.212c.084-.593.337-1.078.621-1.489.203-.292.45-.584.673-.848.075-.088.147-.173.213-.253.561-.679.985-1.32.985-2.304 0-2.06-1.637-3.75-4-3.75ZM5.75 12h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1 0-1.5ZM6 15.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5h-2.5a.75.75 0 0 1-.75-.75Z"></path></svg>Tip</p><p>拷入 Ventoy 分区的 ISO/WIM/IMG 文件名及所在文件夹路径，不要包含中文、空格或特殊符号（例如改为 Win11_24H2.iso、WePE_64.iso）。很多老主板或 Linux 镜像引导失败都是因为路径字符解析异常。</p>
+</div>
+<h2>2. 首次在开启 Secure Boot 的电脑启动时导入密钥：</h2>
+<div class="markdown-alert markdown-alert-tip"><p class="markdown-alert-title"><svg data-component="Octicon" class="octicon octicon-light-bulb mr-2" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M8 1.5c-2.363 0-4 1.69-4 3.75 0 .984.424 1.625.984 2.304l.214.253c.223.264.47.556.673.848.284.411.537.896.621 1.49a.75.75 0 0 1-1.484.211c-.04-.282-.163-.547-.37-.847a8.456 8.456 0 0 0-.542-.68c-.084-.1-.173-.205-.268-.32C3.201 7.75 2.5 6.766 2.5 5.25 2.5 2.31 4.863 0 8 0s5.5 2.31 5.5 5.25c0 1.516-.701 2.5-1.328 3.259-.095.115-.184.22-.268.319-.207.245-.383.453-.541.681-.208.3-.33.565-.37.847a.751.751 0 0 1-1.485-.212c.084-.593.337-1.078.621-1.489.203-.292.45-.584.673-.848.075-.088.147-.173.213-.253.561-.679.985-1.32.985-2.304 0-2.06-1.637-3.75-4-3.75ZM5.75 12h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1 0-1.5ZM6 15.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5h-2.5a.75.75 0 0 1-.75-.75Z"></path></svg>Tip</p><p>第一次在开启安全启动的新电脑上引导时，如果弹出蓝底白字的 MOK Management 界面，属于正常现象。按顺序选择 Enroll key from disk -&gt; VTOYEFI -&gt; ENROLL_THIS_KEY_IN_MOKMANAGER.cer -&gt; Continue -&gt; Yes -&gt; Reboot 即可，同一台机器只需操作一次。</p>
+</div>
+<h2>3. 遇到个别镜像卡死时切换启动模式：</h2>
+<div class="markdown-alert markdown-alert-tip"><p class="markdown-alert-title"><svg data-component="Octicon" class="octicon octicon-light-bulb mr-2" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M8 1.5c-2.363 0-4 1.69-4 3.75 0 .984.424 1.625.984 2.304l.214.253c.223.264.47.556.673.848.284.411.537.896.621 1.49a.75.75 0 0 1-1.484.211c-.04-.282-.163-.547-.37-.847a8.456 8.456 0 0 0-.542-.68c-.084-.1-.173-.205-.268-.32C3.201 7.75 2.5 6.766 2.5 5.25 2.5 2.31 4.863 0 8 0s5.5 2.31 5.5 5.25c0 1.516-.701 2.5-1.328 3.259-.095.115-.184.22-.268.319-.207.245-.383.453-.541.681-.208.3-.33.565-.37.847a.751.751 0 0 1-1.485-.212c.084-.593.337-1.078.621-1.489.203-.292.45-.584.673-.848.075-.088.147-.173.213-.253.561-.679.985-1.32.985-2.304 0-2.06-1.637-3.75-4-3.75ZM5.75 12h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1 0-1.5ZM6 15.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5h-2.5a.75.75 0 0 1-.75-.75Z"></path></svg>Tip</p><p>选中镜像按回车前，可以先按以下快捷键切换底层引导方式：<br>
 • Windows / PE 镜像进不去或蓝屏： 按 Ctrl + w 切换为 Wimboot 模式。<br>
 • Linux 发行版卡在找不到介质： 按 Ctrl + r 切换为 Grub2 模式。<br>
-• 极少数精简工具盘无法引导： 按 Ctrl + d 切换为 Memdisk 模式（将整个镜像加载到内存运行）</p></div>
+• 极少数精简工具盘无法引导： 按 Ctrl + d 切换为 Memdisk 模式（将整个镜像加载到内存运行）</p>
+</div></div>
 <div style="font-size:small;margin-top:8px;float:right;">From John's Blog</div>
 
 <button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
