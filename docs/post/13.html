@@ -10,13 +10,9 @@
         let theme = localStorage.getItem("meek_theme") || "light";
         document.documentElement.setAttribute("data-color-mode", theme);
     </script>
-<meta name="description" content="一、核心 HDMI 输出设置（最关键）
-按下机身 MENU 键，进入黄色工具箱 「设置」 菜单： 
-• HDMI信息显示 → 关： 路径为 HDMI设置 → HDMI信息显示。">
+<meta name="description" content="将索尼相机（如 RX100 VII 等黑卡/微单系列）通过 Micro-HDMI 接入采集卡作为电脑摄像头使用时，合理的机身参数设置能直接决定画面的纯净度、对焦稳定性以及长时间开会的散热表现。">
 <meta property="og:title" content="RX100M7 接采集卡的最佳 HDMI 菜单设置">
-<meta property="og:description" content="一、核心 HDMI 输出设置（最关键）
-按下机身 MENU 键，进入黄色工具箱 「设置」 菜单： 
-• HDMI信息显示 → 关： 路径为 HDMI设置 → HDMI信息显示。">
+<meta property="og:description" content="将索尼相机（如 RX100 VII 等黑卡/微单系列）通过 Micro-HDMI 接入采集卡作为电脑摄像头使用时，合理的机身参数设置能直接决定画面的纯净度、对焦稳定性以及长时间开会的散热表现。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://u.cd/post/13.html">
 <meta property="og:image" content="https://u.cd/avatar.png">
@@ -47,7 +43,7 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 }
 
 </style>
-<style>html,body{max-width:100vw!important;overflow-x:hidden!important;} html[data-color-mode='light']{background-color:#ffffff!important;background-image:linear-gradient(rgba(0,0,0,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,0.05) 1px,transparent 1px)!important;background-size:24px 24px!important;} html[data-color-mode='dark']{background-color:#0d1117!important;background-image:linear-gradient(rgba(255,255,255,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.05) 1px,transparent 1px)!important;background-size:24px 24px!important;} body{background:transparent!important;} .markdown-body{line-height:1.8;font-size:15.5px;overflow-wrap:break-word;} .markdown-body img{border-radius:8px;cursor:zoom-in;transition:transform 0.2s ease;} .markdown-body pre,.markdown-body .highlight pre{border-radius:10px!important;border:1px solid rgba(128,128,128,0.15);} .markdown-body table{display:block!important;width:100%!important;max-width:100%!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch;} @media (max-width:768px){.markdown-body table{font-size:13px!important;white-space:nowrap!important;}} .toc{position:fixed!important;top:100px!important;right:calc(50% - 620px)!important;width:230px!important;max-height:75vh!important;overflow-y:auto!important;padding:16px!important;border-radius:12px!important;box-shadow:0 4px 20px rgba(0,0,0,0.06)!important;border:1px solid rgba(128,128,128,0.15)!important;} html[data-color-mode='light'] .toc{background:rgba(255,255,255,0.92)!important;backdrop-filter:blur(8px);} html[data-color-mode='dark'] .toc{background:rgba(22,27,34,0.92)!important;backdrop-filter:blur(8px);} @media (max-width:1280px){.toc{right:20px!important;}} @media (max-width:1080px){.toc{display:none!important;}}</style>
+<style>html,body{max-width:100vw!important;overflow-x:hidden!important;} html[data-color-mode='light']{background-color:#ffffff!important;background-image:linear-gradient(rgba(0,0,0,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,0.05) 1px,transparent 1px)!important;background-size:24px 24px!important;} html[data-color-mode='dark']{background-color:#0d1117!important;background-image:linear-gradient(rgba(255,255,255,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.05) 1px,transparent 1px)!important;background-size:24px 24px!important;} body{background:transparent!important;} .markdown-body{line-height:1.8;font-size:15.5px;overflow-wrap:break-word;} .markdown-body img{border-radius:8px;cursor:zoom-in;transition:transform 0.2s ease;} .markdown-body pre,.markdown-body .highlight pre{border-radius:10px!important;border:1px solid rgba(128,128,128,0.15);} .markdown-body table{display:block!important;width:100%!important;max-width:100%!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch;} @media (max-width:768px){.markdown-body table{font-size:13px!important;white-space:nowrap!important;}} .toc{position:fixed!important;top:100px!important;right:calc(50% - 620px)!important;width:230px!important;max-height:75vh!important;overflow-y:auto!important;padding:16px!important;border-radius:12px!important;box-shadow:0 4px 20px rgba(0,0,0,0.06)!important;border:1px solid rgba(128,128,128,0.15)!important;} html[data-color-mode='light'] .toc{background:rgba(255,255,255,0.92)!important;backdrop-filter:blur(8px);} html[data-color-mode='dark'] .toc{background:rgba(22,27,34,0.92)!important;backdrop-filter:blur(8px);} @media (max-width:1280px){.toc{right:20px!important;}} @media (max-width:1080px){.toc{display:none!important;}}</style><style>.markdown-alert{padding:0.5rem 1rem;margin-bottom:1rem;border-left:.25em solid var(--borderColor-default,var(--color-border-default));}.markdown-alert .markdown-alert-title {display:flex;font-weight:var(--base-text-weight-medium,500);align-items:center;line-height:1;}.markdown-alert>:first-child {margin-top:0;}.markdown-alert>:last-child {margin-bottom:0;}</style><style>.markdown-alert.markdown-alert-tip {border-left-color:var(--borderColor-success-emphasis, var(--color-success-emphasis));background-color:var(--color-success-subtle);}.markdown-alert.markdown-alert-tip .markdown-alert-title {color: var(--fgColor-success,var(--color-success-fg));}</style><style>.markdown-alert.markdown-alert-important {border-left-color:var(--borderColor-done-emphasis, var(--color-done-emphasis));background-color:var(--color-done-subtle);}.markdown-alert.markdown-alert-important .markdown-alert-title {color: var(--fgColor-done,var(--color-done-fg));}</style>
 
 
 
@@ -71,24 +67,106 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 </div>
 </div>
     <div id="content">
-<div class="markdown-body" id="postBody"><p>一、核心 HDMI 输出设置（最关键）<br>
-按下机身 MENU 键，进入黄色工具箱 「设置」 菜单：<br>
-• HDMI信息显示 → 关： 路径为 HDMI设置 → HDMI信息显示。关闭后，画面里的对焦框、光圈快门等参数图标就会消失，只输出纯净画面。<br>
-• HDMI分辨率 → 2160p/1080p 或 1080p： 路径为 HDMI设置 → HDMI分辨率。如果你的采集卡支持 4K 采集就选 2160p/1080p；如果采集卡只在 1080p 下支持无压缩 RGB24/YUY2，或者会议软件只认 1080p，直接锁死 1080p 更稳。<br>
-• 4K输出选择 → 仅HDMI(30p) 或 仅HDMI(25p)： 不需要同时往 SD 卡录视频时，把 4K输出选择 设为仅 HDMI 输出，机身发热量会明显低于双录模式。<br>
-• HDMI控制 → 关： 路径为 HDMI设置 → HDMI控制，防止和采集卡握手异常。<br>
-• TC输出 → 关： 路径为 HDMI设置 → TC输出，开启时间码容易导致部分采集卡黑屏或无法识别。<br>
-• Proxy录制 → 关： 务必确认关闭，否则 4K 模式下相机不会向 HDMI 输出画面。</p>
-<p>二、会议画面与对焦优化<br>
-• 模式转盘 → 动态影像（电影图标）： 一定要切到视频档，保证画面是标准的 16:9 满屏比例，避免拍照模式下的黑边。<br>
-• 防频闪快门设置： 室内日常灯光（50Hz 交流电）下，将快门速度固定在 1/50s 或 1/100s，能彻底避免画面出现滚动的黑色条纹；光圈开到当前焦段最大（24mm 端 f/2.8），ISO 设为自动即可。<br>
-• 人脸/眼部锁定： 对焦模式选 AF-C（连续自动对焦）。在菜单 人脸/眼部AF设置 中，将 AF时人脸/眼睛优先 设为 开，拍摄主体检测 设为 人。开会时身体前后晃动，焦点也能稳稳锁住眼睛。<br>
-三、防休眠、供电与散热设置<br>
-同样在黄色 「设置」 菜单中调整：<br>
-• 自动关机温度 → 高： 必须调高，否则机身温度稍升就会强制中断视频输出。<br>
-• 自动关机开始时间 → 30分钟（最长）： 避免短暂离开座位时相机自动休眠断流。<br>
-• USB电源供给 → 开： 接采集卡的同时，插上 Micro-USB 线即可边用边供电。如果每天连续开会超过 2 小时，建议直接换 NP-BX1 假电池 供电，彻底告别电量焦虑且机身更凉快。<br>
-• 物理散热技巧： 开会时把背面的翻转屏稍微拉开，让机身背板直接接触空气，散热效果会好很多。</p></div>
+<div class="markdown-body" id="postBody"><p>将索尼相机（如 RX100 VII 等黑卡/微单系列）通过 Micro-HDMI 接入采集卡作为电脑摄像头使用时，合理的机身参数设置能直接决定画面的纯净度、对焦稳定性以及长时间开会的散热表现。</p>
+<div class="markdown-alert markdown-alert-tip"><p class="markdown-alert-title"><svg data-component="Octicon" class="octicon octicon-light-bulb mr-2" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M8 1.5c-2.363 0-4 1.69-4 3.75 0 .984.424 1.625.984 2.304l.214.253c.223.264.47.556.673.848.284.411.537.896.621 1.49a.75.75 0 0 1-1.484.211c-.04-.282-.163-.547-.37-.847a8.456 8.456 0 0 0-.542-.68c-.084-.1-.173-.205-.268-.32C3.201 7.75 2.5 6.766 2.5 5.25 2.5 2.31 4.863 0 8 0s5.5 2.31 5.5 5.25c0 1.516-.701 2.5-1.328 3.259-.095.115-.184.22-.268.319-.207.245-.383.453-.541.681-.208.3-.33.565-.37.847a.751.751 0 0 1-1.485-.212c.084-.593.337-1.078.621-1.489.203-.292.45-.584.673-.848.075-.088.147-.173.213-.253.561-.679.985-1.32.985-2.304 0-2.06-1.637-3.75-4-3.75ZM5.75 12h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1 0-1.5ZM6 15.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5h-2.5a.75.75 0 0 1-.75-.75Z"></path></svg>Tip</p><p><strong>核心配置思路：</strong> 输出纯净无图标画面 → 锁定防频闪快门与眼部追焦 → 调高过热保护阈值并做好供电散热。</p>
+</div>
+<hr>
+<h2>🔌 一、核心 HDMI 输出设置（最关键）</h2>
+<p>按下机身 <code class="notranslate">MENU</code> 键，进入黄色工具箱 <strong>「设置」</strong> 菜单，按以下清单逐项调整：</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th align="left">菜单路径 / 设置项</th>
+<th align="left">推荐设置</th>
+<th align="left">作用说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code class="notranslate">HDMI设置</code> → <strong>HDMI信息显示</strong></td>
+<td align="left"><code class="notranslate">关</code></td>
+<td align="left">隐藏对焦框、光圈快门等参数图标，只输出纯净画面</td>
+</tr>
+<tr>
+<td align="left"><code class="notranslate">HDMI设置</code> → <strong>HDMI分辨率</strong></td>
+<td align="left"><code class="notranslate">2160p/1080p</code> 或 <code class="notranslate">1080p</code></td>
+<td align="left">采集卡支持 4K 选前者；若仅 1080p 支持无压缩 <code class="notranslate">RGB24/YUY2</code> 或会议软件仅认 1080p，直接锁死 <code class="notranslate">1080p</code> 更稳</td>
+</tr>
+<tr>
+<td align="left"><code class="notranslate">HDMI设置</code> → <strong>4K输出选择</strong></td>
+<td align="left"><code class="notranslate">仅HDMI(30p)</code> 或 <code class="notranslate">25p</code></td>
+<td align="left">无需同时往 SD 卡录视频时设为仅 HDMI 输出，机身发热量明显低于双录模式</td>
+</tr>
+<tr>
+<td align="left"><code class="notranslate">HDMI设置</code> → <strong>HDMI控制</strong></td>
+<td align="left"><code class="notranslate">关</code></td>
+<td align="left">防止相机与采集卡之间出现握手异常</td>
+</tr>
+<tr>
+<td align="left"><code class="notranslate">HDMI设置</code> → <strong>TC输出</strong></td>
+<td align="left"><code class="notranslate">关</code></td>
+<td align="left">开启时间码容易导致部分采集卡黑屏或无法识别</td>
+</tr>
+<tr>
+<td align="left"><strong>Proxy录制</strong></td>
+<td align="left"><code class="notranslate">关</code></td>
+<td align="left"><g-emoji class="g-emoji" alias="warning">⚠️</g-emoji> 务必确认关闭，否则 4K 模式下相机不会向 HDMI 输出画面</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<hr>
+<h2>🎥 二、会议画面与对焦优化</h2>
+<ul>
+<li><strong>模式转盘 → <code class="notranslate">动态影像</code>（电影图标）</strong><br>
+一定要切到视频档，保证画面输出为标准的 <strong>16:9 满屏比例</strong>，避免拍照模式下的左右黑边。</li>
+<li><strong>防频闪快门与曝光设置</strong>
+<ul>
+<li><strong>快门速度：</strong> 室内日常灯光（50Hz 交流电）下，固定在 <code class="notranslate">1/50s</code> 或 <code class="notranslate">1/100s</code>，可彻底消除画面中滚动的黑色频闪条纹。</li>
+<li><strong>光圈与 ISO：</strong> 光圈开到当前焦段最大（如 24mm 端 <code class="notranslate">f/2.8</code>），ISO 设为 <code class="notranslate">自动</code> 即可。</li>
+</ul>
+</li>
+<li><strong>人脸 / 眼部锁定追焦</strong>
+<ul>
+<li>对焦模式选择 <strong><code class="notranslate">AF-C</code></strong>（连续自动对焦）。</li>
+<li>进入菜单 <code class="notranslate">人脸/眼部AF设置</code>：将 <strong>AF时人脸/眼睛优先</strong> 设为 <code class="notranslate">开</code>，<strong>拍摄主体检测</strong> 设为 <code class="notranslate">人</code>。开会时身体前后晃动，焦点也能稳稳锁住眼睛。</li>
+</ul>
+</li>
+</ul>
+<hr>
+<h2>🔋 三、防休眠、供电与散热设置</h2>
+<p>同样在黄色工具箱 <strong>「设置」</strong> 菜单中完成以下调整：</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th align="left">设置项</th>
+<th align="left">推荐设置</th>
+<th align="left">作用说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>自动关机温度</strong></td>
+<td align="left"><code class="notranslate">高</code></td>
+<td align="left">必须调高，否则机身温度稍升就会强制中断视频输出</td>
+</tr>
+<tr>
+<td align="left"><strong>自动关机开始时间</strong></td>
+<td align="left"><code class="notranslate">30分钟</code>（最长）</td>
+<td align="left">避免短暂离开座位时相机自动休眠断流</td>
+</tr>
+<tr>
+<td align="left"><strong>USB电源供给</strong></td>
+<td align="left"><code class="notranslate">开</code></td>
+<td align="left">接采集卡的同时，插上 Micro-USB 线即可边用边供电</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<div class="markdown-alert markdown-alert-important"><p class="markdown-alert-title"><svg data-component="Octicon" class="octicon octicon-report mr-2" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v9.5A1.75 1.75 0 0 1 14.25 13H8.06l-2.573 2.573A1.458 1.458 0 0 1 3 14.543V13H1.75A1.75 1.75 0 0 1 0 11.25Zm1.75-.25a.25.25 0 0 0-.25.25v9.5c0 .138.112.25.25.25h2a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h6.5a.25.25 0 0 0 .25-.25v-9.5a.25.25 0 0 0-.25-.25Zm7 2.25v2.5a.75.75 0 0 1-1.5 0v-2.5a.75.75 0 0 1 1.5 0ZM9 9a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"></path></svg>Important</p><p><strong>长时间开会实战建议：</strong></p>
+<ul>
+<li><strong>供电升级：</strong> 如果每天连续开会超过 2 小时，建议直接更换 <strong><code class="notranslate">NP-BX1</code> 假电池</strong> 供电，彻底告别电量焦虑且机身发热量更低。</li>
+<li><strong>物理散热：</strong> 开会时将机身背面的<strong>翻转屏稍微拉开</strong>，让机身背板直接接触空气，散热效果会提升很多。</li>
+</ul>
+</div></div>
 <div style="font-size:small;margin-top:8px;float:right;">From John's Blog</div>
 
 <button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
