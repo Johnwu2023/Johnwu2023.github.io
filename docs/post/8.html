@@ -10,22 +10,14 @@
         let theme = localStorage.getItem("meek_theme") || "light";
         document.documentElement.setAttribute("data-color-mode", theme);
     </script>
-<meta name="description" content="``` 
-59.36.1.212
-59.36.1.1
-255.255.255.0
- ```。">
-<meta property="og:title" content="AI监控平台搭建">
-<meta property="og:description" content="``` 
-59.36.1.212
-59.36.1.1
-255.255.255.0
- ```。">
+<meta name="description" content="在 Ubuntu + RTX 5070 Ti 上，用 **Docker Compose** 搭一套 **Frigate**（Web 管理后台 + 多路拉流 + 警戒区画框）+ **Mosquitto**（消息总线）+ **Ollama**（视觉大模型二次复核），就能完整替代迈思盒子的 Web 平台，且没有通道授权限制。">
+<meta property="og:title" content="AI监控、Docker、Frigate、Ollama">
+<meta property="og:description" content="在 Ubuntu + RTX 5070 Ti 上，用 **Docker Compose** 搭一套 **Frigate**（Web 管理后台 + 多路拉流 + 警戒区画框）+ **Mosquitto**（消息总线）+ **Ollama**（视觉大模型二次复核），就能完整替代迈思盒子的 Web 平台，且没有通道授权限制。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://u.cd/post/8.html">
 <meta property="og:image" content="https://u.cd/avatar.png">
-<title>AI监控平台搭建</title>
-
+<title>AI监控、Docker、Frigate、Ollama</title>
+<link href="//unpkg.com/@wooorm/starry-night@2.1.1/style/both.css" rel="stylesheet" />
 
 
 </head>
@@ -61,13 +53,13 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
     font-size: 12px;
 }
 </style>
-<style>html{overflow-x:hidden!important;} html[data-color-mode='light']{background-color:#ffffff!important;background-image:linear-gradient(rgba(0,0,0,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,0.05) 1px,transparent 1px)!important;background-size:24px 24px!important;} html[data-color-mode='dark']{background-color:#0d1117!important;background-image:linear-gradient(rgba(255,255,255,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.05) 1px,transparent 1px)!important;background-size:24px 24px!important;} body{background:transparent!important;} .markdown-body{line-height:1.8;font-size:15.5px;overflow-wrap:break-word;} .markdown-body img{border-radius:8px;cursor:zoom-in;transition:transform 0.2s ease;} .markdown-body pre,.markdown-body .highlight pre{border-radius:10px!important;border:1px solid rgba(128,128,128,0.15);} .markdown-body table{display:block!important;width:100%!important;max-width:100%!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch;} @media (max-width:768px){.markdown-body table{font-size:13px!important;white-space:nowrap!important;}} .toc{position:fixed!important;top:100px!important;right:calc(50% - 620px)!important;width:230px!important;max-height:75vh!important;overflow-y:auto!important;padding:16px!important;border-radius:12px!important;box-shadow:0 4px 20px rgba(0,0,0,0.06)!important;border:1px solid rgba(128,128,128,0.15)!important;} html[data-color-mode='light'] .toc{background:rgba(255,255,255,0.92)!important;backdrop-filter:blur(8px);} html[data-color-mode='dark'] .toc{background:rgba(22,27,34,0.92)!important;backdrop-filter:blur(8px);} @media (max-width:1280px){.toc{right:20px!important;}} @media (max-width:1080px){.toc{display:none!important;}}</style>
+<style>html{overflow-x:hidden!important;} html[data-color-mode='light']{background-color:#ffffff!important;background-image:linear-gradient(rgba(0,0,0,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,0.05) 1px,transparent 1px)!important;background-size:24px 24px!important;} html[data-color-mode='dark']{background-color:#0d1117!important;background-image:linear-gradient(rgba(255,255,255,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.05) 1px,transparent 1px)!important;background-size:24px 24px!important;} body{background:transparent!important;} .markdown-body{line-height:1.8;font-size:15.5px;overflow-wrap:break-word;} .markdown-body img{border-radius:8px;cursor:zoom-in;transition:transform 0.2s ease;} .markdown-body pre,.markdown-body .highlight pre{border-radius:10px!important;border:1px solid rgba(128,128,128,0.15);} .markdown-body table{display:block!important;width:100%!important;max-width:100%!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch;} @media (max-width:768px){.markdown-body table{font-size:13px!important;white-space:nowrap!important;}} .toc{position:fixed!important;top:100px!important;right:calc(50% - 620px)!important;width:230px!important;max-height:75vh!important;overflow-y:auto!important;padding:16px!important;border-radius:12px!important;box-shadow:0 4px 20px rgba(0,0,0,0.06)!important;border:1px solid rgba(128,128,128,0.15)!important;} html[data-color-mode='light'] .toc{background:rgba(255,255,255,0.92)!important;backdrop-filter:blur(8px);} html[data-color-mode='dark'] .toc{background:rgba(22,27,34,0.92)!important;backdrop-filter:blur(8px);} @media (max-width:1280px){.toc{right:20px!important;}} @media (max-width:1080px){.toc{display:none!important;}}</style><style>.markdown-alert{padding:0.5rem 1rem;margin-bottom:1rem;border-left:.25em solid var(--borderColor-default,var(--color-border-default));}.markdown-alert .markdown-alert-title {display:flex;font-weight:var(--base-text-weight-medium,500);align-items:center;line-height:1;}.markdown-alert>:first-child {margin-top:0;}.markdown-alert>:last-child {margin-bottom:0;}</style><style>.markdown-alert.markdown-alert-note {border-left-color:var(--borderColor-accent-emphasis, var(--color-accent-emphasis));background-color:var(--color-accent-subtle);}.markdown-alert.markdown-alert-note .markdown-alert-title {color: var(--fgColor-accent,var(--color-accent-fg));}</style><style>.markdown-alert.markdown-alert-tip {border-left-color:var(--borderColor-success-emphasis, var(--color-success-emphasis));background-color:var(--color-success-subtle);}.markdown-alert.markdown-alert-tip .markdown-alert-title {color: var(--fgColor-success,var(--color-success-fg));}</style>
 
 
 
 <body>
     <div id="header">
-<h1 class="postTitle">AI监控平台搭建</h1>
+<h1 class="postTitle">AI监控、Docker、Frigate、Ollama</h1>
 <div class="title-right">
     <a href="https://u.cd" id="buttonHome" class="btn btn-invisible circle" title="首页">
         <svg class="octicon" width="16" height="16">
@@ -85,10 +77,170 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 </div>
 </div>
     <div id="content">
-<div class="markdown-body" id="postBody"><pre class="notranslate"><code class="notranslate">59.36.1.212
-59.36.1.1
-255.255.255.0
-</code></pre></div>
+<div class="markdown-body" id="postBody"><p>在 Ubuntu + RTX 5070 Ti 上，用 <strong>Docker Compose</strong> 搭一套 <strong>Frigate</strong>（Web 管理后台 + 多路拉流 + 警戒区画框）+ <strong>Mosquitto</strong>（消息总线）+ <strong>Ollama</strong>（视觉大模型二次复核），就能完整替代迈思盒子的 Web 平台，且没有通道授权限制。</p>
+<p>以下是完整的落地步骤，按顺序执行即可。</p>
+<hr>
+<h2>第一步：准备 Ubuntu 基础环境与显卡解码补丁</h2>
+<p>确保宿主机已安装 Ubuntu Server 22.04/24.04、NVIDIA 驱动、Docker 及 <code class="notranslate">nvidia-container-toolkit</code>。</p>
+<h3>1. 验证容器能否调用 5070 Ti</h3>
+<div class="highlight highlight-source-shell"><pre class="notranslate">docker run --rm --gpus all nvidia/cuda:12.4.1-base-ubuntu22.04 nvidia-smi</pre></div>
+<blockquote>
+<p><strong>验证标准</strong>：终端正常打印出 RTX 5070 Ti 及 16GB 显存信息，说明 GPU 穿透成功。</p>
+</blockquote>
+<h3>2. 解除消费级显卡的硬解码路数限制（64 路必做）</h3>
+<p>NVIDIA 消费级显卡默认限制同时硬解码（NVDEC）会话数，上 64 路前需在宿主机打开源补丁：</p>
+<div class="highlight highlight-source-shell"><pre class="notranslate">git clone [https://github.com/keylase/nvidia-patch.git](https://github.com/keylase/nvidia-patch.git)
+<span class="pl-c1">cd</span> nvidia-patch <span class="pl-k">&amp;&amp;</span> sudo bash patch.sh</pre></div>
+<blockquote>
+<p><strong>验证标准</strong>：脚本输出 <code class="notranslate">Patched successfully!</code> 且无报错。</p>
+</blockquote>
+<div class="markdown-alert markdown-alert-note"><p class="markdown-alert-title"><svg data-component="Octicon" class="octicon octicon-info mr-2" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Note</p><p><code class="notranslate">keylase/nvidia-patch</code> 对不同驱动版本有适配周期，执行前建议先核对仓库说明是否支持当前驱动版本；同时 RTX 5070 Ti（Blackwell 架构）若遇容器 CUDA/TensorRT 报错，可将测试镜像与 Frigate 镜像更新至支持 CUDA 12.8+ 的较新版本。</p>
+</div>
+<hr>
+<h2>第二步：一键拉起核心服务（Web 后台 + MQTT + 视觉大模型）</h2>
+<h3>1. 创建项目目录与基础配置文件</h3>
+<div class="highlight highlight-source-shell"><pre class="notranslate">mkdir -p /opt/ai-monitor/{frigate/config,frigate/storage,mosquitto/config,ollama}
+cat <span class="pl-s"><span class="pl-k">&lt;&lt;</span> '<span class="pl-k">EOF</span>' &gt; /opt/ai-monitor/mosquitto/config/mosquitto.conf</span>
+<span class="pl-s">listener 1883</span>
+<span class="pl-s">allow_anonymous true</span>
+<span class="pl-s"><span class="pl-k">EOF</span></span></pre></div>
+<h3>2. 创建 <code class="notranslate">/opt/ai-monitor/docker-compose.yml</code></h3>
+<div class="highlight highlight-source-yaml"><pre class="notranslate"><span class="pl-ent">services</span>:
+  <span class="pl-ent">mosquitto</span>:
+    <span class="pl-ent">image</span>: <span class="pl-s">eclipse-mosquitto:2</span>
+    <span class="pl-ent">container_name</span>: <span class="pl-s">mosquitto</span>
+    <span class="pl-ent">restart</span>: <span class="pl-s">unless-stopped</span>
+    <span class="pl-ent">ports</span>:
+      - <span class="pl-s"><span class="pl-pds">"</span>1883:1883<span class="pl-pds">"</span></span>
+    <span class="pl-ent">volumes</span>:
+      - <span class="pl-s">./mosquitto/config:/mosquitto/config</span>
+
+  <span class="pl-ent">frigate</span>:
+    <span class="pl-ent">image</span>: <span class="pl-s">ghcr.io/blakeblackshear/frigate:stable-tensorrt</span>
+    <span class="pl-ent">container_name</span>: <span class="pl-s">frigate</span>
+    <span class="pl-ent">privileged</span>: <span class="pl-c1">true</span>
+    <span class="pl-ent">restart</span>: <span class="pl-s">unless-stopped</span>
+    <span class="pl-ent">shm_size</span>: <span class="pl-s"><span class="pl-pds">"</span>2gb<span class="pl-pds">"</span></span> <span class="pl-c"><span class="pl-c">#</span> 64路建议给到 2GB~4GB 共享内存</span>
+    <span class="pl-ent">deploy</span>:
+      <span class="pl-ent">resources</span>:
+        <span class="pl-ent">reservations</span>:
+          <span class="pl-ent">devices</span>:
+            - <span class="pl-ent">driver</span>: <span class="pl-s">nvidia</span>
+              <span class="pl-ent">count</span>: <span class="pl-c1">1</span>
+              <span class="pl-ent">capabilities</span>: <span class="pl-s">[gpu]</span>
+    <span class="pl-ent">volumes</span>:
+      - <span class="pl-s">/etc/localtime:/etc/localtime:ro</span>
+      - <span class="pl-s">./frigate/config:/config</span>
+      - <span class="pl-s">./frigate/storage:/media/frigate</span>
+    <span class="pl-ent">ports</span>:
+      - <span class="pl-s"><span class="pl-pds">"</span>5000:5000<span class="pl-pds">"</span></span>   <span class="pl-c"><span class="pl-c">#</span> Web 管理后台端口</span>
+      - <span class="pl-s"><span class="pl-pds">"</span>8554:8554<span class="pl-pds">"</span></span>   <span class="pl-c"><span class="pl-c">#</span> RTSP 转发端口</span>
+    <span class="pl-ent">environment</span>:
+      - <span class="pl-s">YOLO_MODELS=yolov7-320 </span><span class="pl-c"><span class="pl-c">#</span> 首次启动自动构建 TensorRT 引擎</span>
+
+  <span class="pl-ent">ollama</span>:
+    <span class="pl-ent">image</span>: <span class="pl-s">ollama/ollama:latest</span>
+    <span class="pl-ent">container_name</span>: <span class="pl-s">ollama</span>
+    <span class="pl-ent">restart</span>: <span class="pl-s">unless-stopped</span>
+    <span class="pl-ent">deploy</span>:
+      <span class="pl-ent">resources</span>:
+        <span class="pl-ent">reservations</span>:
+          <span class="pl-ent">devices</span>:
+            - <span class="pl-ent">driver</span>: <span class="pl-s">nvidia</span>
+              <span class="pl-ent">count</span>: <span class="pl-c1">1</span>
+              <span class="pl-ent">capabilities</span>: <span class="pl-s">[gpu]</span>
+    <span class="pl-ent">volumes</span>:
+      - <span class="pl-s">./ollama:/root/.ollama</span>
+    <span class="pl-ent">ports</span>:
+      - <span class="pl-s"><span class="pl-pds">"</span>11434:11434<span class="pl-pds">"</span></span></pre></div>
+<h3>3. 启动服务</h3>
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c1">cd</span> /opt/ai-monitor <span class="pl-k">&amp;&amp;</span> docker compose up -d</pre></div>
+<blockquote>
+<p><strong>验证标准</strong>：执行 <code class="notranslate">docker compose ps</code> 确认三个容器均为 <code class="notranslate">Up</code> 状态；浏览器打开 <code class="notranslate">http://&lt;服务器IP&gt;:5000</code>，能正常进入 Frigate 的 Web 后台（右上角设置可切换为简体中文）。</p>
+</blockquote>
+<hr>
+<h2>第三步：接入摄像头与画警戒区域</h2>
+<h3>1. 编辑 <code class="notranslate">/opt/ai-monitor/frigate/config/config.yml</code></h3>
+<p>先配 2 路测试，跑通后再批量复制：</p>
+<div class="highlight highlight-source-yaml"><pre class="notranslate"><span class="pl-ent">mqtt</span>:
+  <span class="pl-ent">enabled</span>: <span class="pl-c1">true</span>
+  <span class="pl-ent">host</span>: <span class="pl-s">mosquitto</span>
+
+<span class="pl-c"><span class="pl-c">#</span> 启用 5070 Ti TensorRT 推理</span>
+<span class="pl-ent">detectors</span>:
+  <span class="pl-ent">tensorrt</span>:
+    <span class="pl-ent">type</span>: <span class="pl-s">tensorrt</span>
+    <span class="pl-ent">device</span>: <span class="pl-c1">0</span>
+
+<span class="pl-c"><span class="pl-c">#</span> 启用 NVIDIA 硬件解码，大幅降低 CPU 占用</span>
+<span class="pl-c"><span class="pl-c">#</span> 若前端摄像头为 H.265 码流，请改为 preset-nvidia-h265 或按摄像头单独指定</span>
+<span class="pl-ent">ffmpeg</span>:
+  <span class="pl-ent">hwaccel_args</span>: <span class="pl-s">preset-nvidia-h264</span>
+
+<span class="pl-ent">cameras</span>:
+  <span class="pl-c"><span class="pl-c">#</span> 示例1：通道/仓库（查人员闯入）—— 用子码流检测，省算力</span>
+  <span class="pl-ent">warehouse_01</span>:
+    <span class="pl-ent">ffmpeg</span>:
+      <span class="pl-ent">inputs</span>:
+        - <span class="pl-ent">path</span>: <span class="pl-s">rtsp://admin:密码@192.168.1.103:554/Streaming/Channels/102</span>
+          <span class="pl-ent">roles</span>:
+            - <span class="pl-s">detect</span>
+        - <span class="pl-ent">path</span>: <span class="pl-s">rtsp://admin:密码@192.168.1.103:554/Streaming/Channels/101</span>
+          <span class="pl-ent">roles</span>:
+            - <span class="pl-s">record</span>
+    <span class="pl-ent">detect</span>:
+      <span class="pl-ent">width</span>: <span class="pl-c1">1280</span>
+      <span class="pl-ent">height</span>: <span class="pl-c1">720</span>
+      <span class="pl-ent">fps</span>: <span class="pl-c1">5</span> <span class="pl-c"><span class="pl-c">#</span> 监控分析 5fps 足够，没必要 25fps</span>
+    <span class="pl-ent">objects</span>:
+      <span class="pl-ent">track</span>:
+        - <span class="pl-s">person</span>
+    <span class="pl-ent">snapshots</span>:
+      <span class="pl-ent">enabled</span>: <span class="pl-c1">true</span>
+
+  <span class="pl-c"><span class="pl-c">#</span> 示例2：重点工位（查玩手机）—— 直接用高清流抓拍</span>
+  <span class="pl-ent">workstation_01</span>:
+    <span class="pl-ent">ffmpeg</span>:
+      <span class="pl-ent">inputs</span>:
+        - <span class="pl-ent">path</span>: <span class="pl-s">rtsp://admin:密码@192.168.1.101:554/Streaming/Channels/101</span>
+          <span class="pl-ent">roles</span>:
+            - <span class="pl-s">detect</span>
+            - <span class="pl-s">record</span>
+    <span class="pl-ent">detect</span>:
+      <span class="pl-ent">width</span>: <span class="pl-c1">1920</span>
+      <span class="pl-ent">height</span>: <span class="pl-c1">1080</span>
+      <span class="pl-ent">fps</span>: <span class="pl-c1">2</span>
+    <span class="pl-ent">objects</span>:
+      <span class="pl-ent">track</span>:
+        - <span class="pl-s">person</span>
+    <span class="pl-ent">snapshots</span>:
+      <span class="pl-ent">enabled</span>: <span class="pl-c1">true</span></pre></div>
+<h3>2. 在 Web 界面画警戒区域（ROI）</h3>
+<ol>
+<li>修改完配置后重启 Frigate：
+<div class="highlight highlight-source-shell"><pre class="notranslate">docker compose restart frigate</pre></div>
+</li>
+<li>进入浏览器 <code class="notranslate">http://&lt;服务器IP&gt;:5000</code> -&gt; <strong>设置</strong> -&gt; <strong>配置编辑器 / 区域与遮罩（Masks &amp; Zones）</strong>，直接用鼠标在画面上点选多边形，画完点击保存即可，不需要手写坐标。</li>
+</ol>
+<blockquote>
+<p><strong>验证标准</strong>：在 Web 首页能看到实时画面，有人走过时画面上出现 <code class="notranslate">person</code> 识别框，且左侧“事件/抓拍”列表里开始生成带图记录。</p>
+</blockquote>
+<hr>
+<h2>第四步：落地“玩手机”与“烟火报警”</h2>
+<p>Frigate 默认模型已直接解决人员闯入和抓拍/录像留存，剩下两个专项需求这样接：</p>
+<h3>1. 拉取本地视觉大模型（专攻“玩手机”防误报）</h3>
+<div class="highlight highlight-source-shell"><pre class="notranslate">docker <span class="pl-c1">exec</span> -it ollama ollama pull qwen2.5vl:7b</pre></div>
+<ul>
+<li><strong>实现逻辑</strong>：工位摄像头检测到 <code class="notranslate">person</code> 停留超过设定秒数时，Frigate 会往 MQTT 发一条事件消息；写一个轻量的 Python 脚本订阅该 MQTT 主题，自动拉取 Frigate 的高清抓拍图发给 <code class="notranslate">http://localhost:11434/api/generate</code>（提示词：“判断图中工人是否正在手持或低头看手机，只回答是或否”）。确认后再推送到企业微信或触发 IP 音柱喊话，准确率远高于纯 YOLO 模型。</li>
+<li><strong>验证标准</strong>：执行 <code class="notranslate">docker exec -it ollama ollama list</code>，能看到 <code class="notranslate">qwen2.5vl:7b</code> 已就绪。</li>
+</ul>
+<div class="markdown-alert markdown-alert-tip"><p class="markdown-alert-title"><svg data-component="Octicon" class="octicon octicon-light-bulb mr-2" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M8 1.5c-2.363 0-4 1.69-4 3.75 0 .984.424 1.625.984 2.304l.214.253c.223.264.47.556.673.848.284.411.537.896.621 1.49a.75.75 0 0 1-1.484.211c-.04-.282-.163-.547-.37-.847a8.456 8.456 0 0 0-.542-.68c-.084-.1-.173-.205-.268-.32C3.201 7.75 2.5 6.766 2.5 5.25 2.5 2.31 4.863 0 8 0s5.5 2.31 5.5 5.25c0 1.516-.701 2.5-1.328 3.259-.095.115-.184.22-.268.319-.207.245-.383.453-.541.681-.208.3-.33.565-.37.847a.751.751 0 0 1-1.485-.212c.084-.593.337-1.078.621-1.489.203-.292.45-.584.673-.848.075-.088.147-.173.213-.253.561-.679.985-1.32.985-2.304 0-2.06-1.637-3.75-4-3.75ZM5.75 12h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1 0-1.5ZM6 15.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5h-2.5a.75.75 0 0 1-.75-.75Z"></path></svg>Tip</p><p>64 路场景下 16GB 显存会比较紧凑（<code class="notranslate">qwen2.5vl:7b</code> 常驻约 6～8GB），建议 Python 联动脚本使用<strong>队列串行处理</strong>事件并控制并发，避免多路同时触发导致显存溢出（OOM）。</p>
+</div>
+<h3>2. 烟雾与火灾报警（两种方案）</h3>
+<ul>
+<li><strong>方案 A（推荐，最省事）</strong>：复用上面的 Ollama 视觉大模型，对重点防火区域的摄像头每 5–10 秒定时抽帧问一次“画面中是否有明火或异常浓烟”，几乎零误报（能分清电焊火花、蒸汽和真着火）。</li>
+<li><strong>方案 B（纯 YOLO 实时检测）</strong>：下载开源的烟火 YOLO 权重（ONNX/TensorRT 格式），在 Frigate 或独立 Python 进程里加载，适合需要毫秒级响应的场景。</li>
+</ul></div>
 <div style="font-size:small;margin-top:8px;float:right;">From John's Blog</div>
 
 <button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
