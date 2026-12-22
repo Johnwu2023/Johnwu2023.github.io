@@ -10,19 +10,13 @@
         let theme = localStorage.getItem("meek_theme") || "light";
         document.documentElement.setAttribute("data-color-mode", theme);
     </script>
-<meta name="description" content="```
-T6!wH8%bN3^cF5*yM9@z
-
-```。">
-<meta property="og:title" content="New Site">
-<meta property="og:description" content="```
-T6!wH8%bN3^cF5*yM9@z
-
-```。">
+<meta name="description" content="10 台 NVR 接入监控拼接屏时，传统 HDMI 线直连方案往往布线复杂、无法跨机混排画面，后期切换和运维也相当麻烦。">
+<meta property="og:title" content="10 台 NVR 接入 3×3 监控拼接屏：架构选型、清单与预算参考">
+<meta property="og:description" content="10 台 NVR 接入监控拼接屏时，传统 HDMI 线直连方案往往布线复杂、无法跨机混排画面，后期切换和运维也相当麻烦。">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://u.cd/post/6.html">
 <meta property="og:image" content="https://u.cd/avatar.png">
-<title>New Site</title>
+<title>10 台 NVR 接入 3×3 监控拼接屏：架构选型、清单与预算参考</title>
 
 
 
@@ -47,25 +41,15 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
     body {padding: 8px;}
     .postTitle{font-size:24px;}
 }
-.copy-feedback {
-    display: none;
-    position: absolute;
-    top: 10px;
-    right: 50px;
-    color: var(--color-fg-on-emphasis);
-    background-color: var(--color-fg-muted);
-    border-radius: 3px;
-    padding: 5px 8px;
-    font-size: 12px;
-}
+
 </style>
-<style>html{overflow-x:hidden!important;} html[data-color-mode='light']{background-color:#ffffff!important;background-image:linear-gradient(rgba(0,0,0,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,0.05) 1px,transparent 1px)!important;background-size:24px 24px!important;} html[data-color-mode='dark']{background-color:#0d1117!important;background-image:linear-gradient(rgba(255,255,255,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.05) 1px,transparent 1px)!important;background-size:24px 24px!important;} body{background:transparent!important;} .markdown-body{line-height:1.8;font-size:15.5px;overflow-wrap:break-word;} .markdown-body img{border-radius:8px;cursor:zoom-in;transition:transform 0.2s ease;} .markdown-body pre,.markdown-body .highlight pre{border-radius:10px!important;border:1px solid rgba(128,128,128,0.15);} .markdown-body table{display:block!important;width:100%!important;max-width:100%!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch;} @media (max-width:768px){.markdown-body table{font-size:13px!important;white-space:nowrap!important;}} .toc{position:fixed!important;top:100px!important;right:calc(50% - 620px)!important;width:230px!important;max-height:75vh!important;overflow-y:auto!important;padding:16px!important;border-radius:12px!important;box-shadow:0 4px 20px rgba(0,0,0,0.06)!important;border:1px solid rgba(128,128,128,0.15)!important;} html[data-color-mode='light'] .toc{background:rgba(255,255,255,0.92)!important;backdrop-filter:blur(8px);} html[data-color-mode='dark'] .toc{background:rgba(22,27,34,0.92)!important;backdrop-filter:blur(8px);} @media (max-width:1280px){.toc{right:20px!important;}} @media (max-width:1080px){.toc{display:none!important;}}</style>
+<style>html{overflow-x:hidden!important;} html[data-color-mode='light']{background-color:#ffffff!important;background-image:linear-gradient(rgba(0,0,0,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,0.05) 1px,transparent 1px)!important;background-size:24px 24px!important;} html[data-color-mode='dark']{background-color:#0d1117!important;background-image:linear-gradient(rgba(255,255,255,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.05) 1px,transparent 1px)!important;background-size:24px 24px!important;} body{background:transparent!important;} .markdown-body{line-height:1.8;font-size:15.5px;overflow-wrap:break-word;} .markdown-body img{border-radius:8px;cursor:zoom-in;transition:transform 0.2s ease;} .markdown-body pre,.markdown-body .highlight pre{border-radius:10px!important;border:1px solid rgba(128,128,128,0.15);} .markdown-body table{display:block!important;width:100%!important;max-width:100%!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch;} @media (max-width:768px){.markdown-body table{font-size:13px!important;white-space:nowrap!important;}} .toc{position:fixed!important;top:100px!important;right:calc(50% - 620px)!important;width:230px!important;max-height:75vh!important;overflow-y:auto!important;padding:16px!important;border-radius:12px!important;box-shadow:0 4px 20px rgba(0,0,0,0.06)!important;border:1px solid rgba(128,128,128,0.15)!important;} html[data-color-mode='light'] .toc{background:rgba(255,255,255,0.92)!important;backdrop-filter:blur(8px);} html[data-color-mode='dark'] .toc{background:rgba(22,27,34,0.92)!important;backdrop-filter:blur(8px);} @media (max-width:1280px){.toc{right:20px!important;}} @media (max-width:1080px){.toc{display:none!important;}}</style><style>.markdown-alert{padding:0.5rem 1rem;margin-bottom:1rem;border-left:.25em solid var(--borderColor-default,var(--color-border-default));}.markdown-alert .markdown-alert-title {display:flex;font-weight:var(--base-text-weight-medium,500);align-items:center;line-height:1;}.markdown-alert>:first-child {margin-top:0;}.markdown-alert>:last-child {margin-bottom:0;}</style><style>.markdown-alert.markdown-alert-note {border-left-color:var(--borderColor-accent-emphasis, var(--color-accent-emphasis));background-color:var(--color-accent-subtle);}.markdown-alert.markdown-alert-note .markdown-alert-title {color: var(--fgColor-accent,var(--color-accent-fg));}</style><style>.markdown-alert.markdown-alert-tip {border-left-color:var(--borderColor-success-emphasis, var(--color-success-emphasis));background-color:var(--color-success-subtle);}.markdown-alert.markdown-alert-tip .markdown-alert-title {color: var(--fgColor-success,var(--color-success-fg));}</style>
 
 
 
 <body>
     <div id="header">
-<h1 class="postTitle">New Site</h1>
+<h1 class="postTitle">10 台 NVR 接入 3×3 监控拼接屏：架构选型、清单与预算参考</h1>
 <div class="title-right">
     <a href="https://u.cd" id="buttonHome" class="btn btn-invisible circle" title="首页">
         <svg class="octicon" width="16" height="16">
@@ -83,9 +67,227 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 </div>
 </div>
     <div id="content">
-<div class="markdown-body" id="postBody"><pre class="notranslate"><code class="notranslate">T6!wH8%bN3^cF5*yM9@z
-
-</code></pre></div>
+<div class="markdown-body" id="postBody"><p>10 台 NVR 接入监控拼接屏时，传统 HDMI 线直连方案往往布线复杂、无法跨机混排画面，后期切换和运维也相当麻烦。本文记录一套面向 <strong>3×3（9 块 55 寸屏）纯监控上墙场景</strong>的完整方案，涵盖架构对比、硬件清单、接线拓扑、常见避坑点及 2026 年市场参考预算。</p>
+<hr>
+<h2>一、为什么不推荐 HDMI 直连，怎么选架构？</h2>
+<p>如果把 10 台 NVR 的 HDMI 输出直接接进矩阵或拼接处理器，每台 NVR 只能作为一个整体信号源切屏，<strong>无法把 A 机和 B 机的摄像头自由拼在同一块屏上</strong>；回放录像或调整布局时，还常需要配多套鼠标或加装 KVM 切换器。</p>
+<p>更成熟的做法是走<strong>纯网络上墙架构</strong>，主流有以下两种：</p>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th align="left">方案</th>
+<th align="left">适用场景</th>
+<th align="left">核心特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>网络高清解码器</strong>（推荐）</td>
+<td align="left">3×3～4×4 纯监控画面上墙</td>
+<td align="left">NVR 全部留在机房，通过网络拉流解码；自带硬件拼控，性价比最高</td>
+</tr>
+<tr>
+<td align="left"><strong>视频综合平台</strong></td>
+<td align="left">12 块屏以上，或需接入电脑/看板</td>
+<td align="left">插卡式机箱（如海康 <code class="notranslate">DS-B20</code> / <code class="notranslate">DS-B22</code> 系列），混插解码板与 HDMI 输入/输出板，支持双电源冗余，造价较高</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<p>对于 <strong>3×3 且只需监控上墙</strong>的需求，直接选 <strong>“监控核心交换机 + 10 口网络高清解码器 + 9 块拼接屏”</strong> 即可，无需额外采购外置拼接处理器或昂贵的视频综合平台。</p>
+<h3>解码器端口选型原则</h3>
+<p>遵循 <strong>HDMI 输出口数 ≥ 拼接屏块数</strong>：</p>
+<ul>
+<li><strong>3×3（9 块屏）</strong>：选 10 口或 12 口（如海康 <code class="notranslate">DS-6910UDI</code> / <code class="notranslate">DS-6912UDI</code>）</li>
+<li><strong>3×4（12 块屏）或 4×4（16 块屏）</strong>：选 12 口或 16 口（如 <code class="notranslate">DS-6912UDI</code> / <code class="notranslate">DS-6916UDI</code>）</li>
+</ul>
+<hr>
+<h2>二、3×3 纯监控上墙硬件清单（BOM）</h2>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th align="left">类别</th>
+<th align="left">推荐规格 / 参考型号</th>
+<th align="center">数量</th>
+<th align="left">选型要点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>液晶拼接屏</strong></td>
+<td align="left">55 寸工业级普亮屏（参考：海康 <code class="notranslate">DS-D2055EL-0A/D</code> 1.7mm，或 <code class="notranslate">DS-D2055RL-0A/D</code> 0.88mm）</td>
+<td align="center">9 块</td>
+<td align="left">监控室光线一般偏暗，选普亮（约 500 cd/m²）即可，不必加钱上高亮</td>
+</tr>
+<tr>
+<td align="left"><strong>网络解码器</strong></td>
+<td align="left">海康 <code class="notranslate">DS-6910UDI(C)</code>（10 口 HDMI 输出）</td>
+<td align="center">1 台</td>
+<td align="left">带 9 块屏留 1 个备用口；若想留更高解码余量可选 12 口 <code class="notranslate">DS-6912UDI(C)</code></td>
+</tr>
+<tr>
+<td align="left"><strong>安装支架</strong></td>
+<td align="left">3×3 落地机柜底座 / 前维护液压支架（含包边）</td>
+<td align="center">1 套</td>
+<td align="left">非承重墙或无背面检修通道时建议落地底座，内部可放置解码器与电源</td>
+</tr>
+<tr>
+<td align="left"><strong>HDMI 信号线</strong></td>
+<td align="left">3m / 5m 工程级纯铜 HDMI 2.0 线</td>
+<td align="center">9 根</td>
+<td align="left">解码器就近放底座时用短线；距离超过 15m 建议改用光纤 HDMI 线</td>
+</tr>
+<tr>
+<td align="left"><strong>串口控制线</strong></td>
+<td align="left">RS232 环出线 + USB 转 RS232 控制线</td>
+<td align="center">1 套</td>
+<td align="left">串联 9 块屏后接控制端，实现一键开关机和统一校色</td>
+</tr>
+<tr>
+<td align="left"><strong>供电与网络</strong></td>
+<td align="left">工业级 PDU / 时序电源 + 2 根超六类网线或光纤</td>
+<td align="center">1 套</td>
+<td align="left">9 块 55 寸屏满载功耗约 1.5～2.0kW，建议单独拉一路 16A/20A 空开</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<hr>
+<h2>三、系统接线拓扑</h2>
+<p>建议把解码器<strong>就近放在拼接屏底座机柜里</strong>，而不是留在远端机房。这样机房到监控室只需拉 2 根光纤（或超六类网线）做链路聚合，能省下 9 根长距离光纤 HDMI 线，后期排查松动或黑屏也更方便。</p>
+<pre lang="text" class="notranslate"><code class="notranslate">[10 台 NVR (位于机房机柜)]
+            │ (网线 / 光纤)
+            ▼
+   [监控核心交换机]  ◄───────►  [控制端电脑 / iSecure Center 平台]
+            │                        (负责拖拽上墙、轮巡预案、报警弹窗)
+            │ (1～2 根光纤或超六类网线，拉至监控室大屏下方)
+            ▼
+  [DS-6910UDI 解码器] (建议就近放在大屏底座机柜内)
+   ├── HDMI 1～9 ────(一对一短距离直连)────► [3×3 拼接屏 1～9 号]
+   └── RS232 串口 ───(手拉手串联)──────────► [控制 9 块屏统一开关]
+</code></pre>
+<hr>
+<h2>四、部署与调优的 4 个避坑点</h2>
+<ol>
+<li><strong>严格区分主/子码流，防止解码器过载</strong><br>
+10 台 NVR 通常对应 300～600 路摄像头。大屏日常 4 / 9 / 16 分割显示时应调用<strong>子码流</strong>，仅在单画面放大或跨屏特写时切<strong>主码流</strong>。以常见 12 口解码器（如 <code class="notranslate">DS-6912UD</code>）为例，整机实时解码上限一般在 96 路 1080P 左右，全部强拉高分辨率主码流容易卡顿或黑屏。</li>
+<li><strong>注意网络带宽与取流路径</strong><br>
+解码器建议通过万兆光口或双千兆链路聚合接入核心交换机。平台配置上优先选择<strong>从 NVR 转发取流</strong>（或经流媒体服务转发），避免解码器直接向前端摄像头重复拉流，导致摄像头并发供流超限掉线。</li>
+<li><strong>统一平台纳管与画面排布</strong><br>
+靠人工进解码器 Web 后台维护 10 台 NVR 的窗口布局效率较低，建议统一接入安防管理平台（如 iSecure Center 电视墙模块），支持拖拽上墙与一键切换预案。排布上，单块 55 寸屏通常以 <strong>9 或 16 分割</strong>为上限，可将 2～3 块屏设为固定重点区域（大门、周界、出入口），其余屏配置定时轮巡，报警时在中间屏弹出主码流放大画面。</li>
+<li><strong>空间尺寸预留与线材细节</strong>
+<ul>
+<li>单块 55 寸拼接屏尺寸约 <code class="notranslate">1213mm × 684mm</code>，3×3 净尺寸约 <strong>宽 3.64m × 高 2.05m</strong>；加上底座（通常高 0.7～0.8m）和四周包边，墙面建议至少预留 <strong>宽 3.8m × 高 3.0m</strong>。</li>
+<li>如果确实需要超过 15m 的长距离 HDMI 布线，应选用<strong>光纤 HDMI 线</strong>，穿管施工时注意区分方向：<code class="notranslate">Source</code> 端接解码器，<code class="notranslate">Display</code> 端接拼接屏。</li>
+<li>供电侧有条件建议配时序电源，避免 9 块屏同时上电瞬时冲击导致跳闸。</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2>五、2026 年参考预算与分项明细</h2>
+<p>按 2026 年国内安防工程市场行情，渠道直采或常规工程落地总费用通常在 <strong>4.5 万 ～ 12 万元</strong> 之间，核心差价来自<strong>拼缝规格</strong>和<strong>品牌档位</strong>。</p>
+<h3>三档主流配置总造价参考</h3>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th align="left">档位</th>
+<th align="left">适用定位</th>
+<th align="center">拼缝规格</th>
+<th align="center">整套参考总价（含基础安装）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>经济实用版</strong></td>
+<td align="left">纯值守/机房监控，侧重性价比</td>
+<td align="center">3.5mm</td>
+<td align="center">4.5 万 ～ 6.5 万元</td>
+</tr>
+<tr>
+<td align="left"><strong>主流推荐版</strong></td>
+<td align="left">监控中心常规配置，观感均衡</td>
+<td align="center">1.7mm / 1.8mm</td>
+<td align="center">6.5 万 ～ 9 万元</td>
+</tr>
+<tr>
+<td align="left"><strong>极窄高配版</strong></td>
+<td align="left">兼顾参观展示/验厂，跨屏黑边窄</td>
+<td align="center">0.88mm</td>
+<td align="center">8.5 万 ～ 12 万元</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<div class="markdown-alert markdown-alert-note"><p class="markdown-alert-title"><svg data-component="Octicon" class="octicon octicon-info mr-2" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"></path></svg>Note</p><p>以上为常规工程商/渠道落地参考价；若由大型集成商总包，含三年原厂上门维保或复杂墙体装饰改造，整体报价通常会落在 <strong>12 万 ～ 18 万元</strong> 区间。实际成交价受地区人工、税票及采购量影响。</p>
+</div>
+<h3>分项费用明细（3×3 共 9 块屏）</h3>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th align="left">项目</th>
+<th align="left">规格与数量</th>
+<th align="center">单价参考</th>
+<th align="center">小计参考</th>
+<th align="left">备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>55 寸拼接屏（三选一）</strong></td>
+<td align="left">3.5mm 拼缝 × 9</td>
+<td align="center">2,500 ～ 4,000 元</td>
+<td align="center">2.25 万 ～ 3.6 万元</td>
+<td align="left">纯分屏值守性价比最高</td>
+</tr>
+<tr>
+<td align="left"><strong>55 寸拼接屏（三选一）</strong></td>
+<td align="left">1.7mm 拼缝 × 9</td>
+<td align="center">4,200 ～ 6,000 元</td>
+<td align="center">3.8 万 ～ 5.4 万元</td>
+<td align="left">监控中心主流规格</td>
+</tr>
+<tr>
+<td align="left"><strong>55 寸拼接屏（三选一）</strong></td>
+<td align="left">0.88mm 拼缝 × 9</td>
+<td align="center">5,000 ～ 8,500 元</td>
+<td align="center">4.5 万 ～ 7.6 万元</td>
+<td align="left">一线原厂通常在 6,500 元以上</td>
+</tr>
+<tr>
+<td align="left"><strong>10 口网络解码器</strong></td>
+<td align="left">支持 4K / H.265 × 1</td>
+<td align="center">7,000 ～ 14,000 元</td>
+<td align="center">0.7 万 ～ 1.4 万元</td>
+<td align="left">渠道价与公开招标价差较大</td>
+</tr>
+<tr>
+<td align="left"><strong>落地机柜底座与包边</strong></td>
+<td align="left">3×3 钢制底座+支架+包边</td>
+<td align="center">6,000 ～ 9,000 元</td>
+<td align="center">0.6 万 ～ 0.9 万元</td>
+<td align="left">墙面承重允许改用壁挂可省约一半</td>
+</tr>
+<tr>
+<td align="left"><strong>线材与电源辅材</strong></td>
+<td align="left">HDMI×9、串口线、时序电源</td>
+<td align="center">1,500 ～ 3,000 元</td>
+<td align="center">0.15 万 ～ 0.3 万元</td>
+<td align="left">长距离光纤 HDMI 另加约 1,500～2,500 元</td>
+</tr>
+<tr>
+<td align="left"><strong>运输、安装与调试</strong></td>
+<td align="left">物流、调平、NVR 对接</td>
+<td align="center">3,000 ～ 6,000 元</td>
+<td align="center">0.3 万 ～ 0.6 万元</td>
+<td align="left">含色彩一致性校准与上墙预案配置</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<hr>
+<h2>六、采购控预算建议</h2>
+<ul>
+<li><strong>纯分屏看监控，不必盲目追 0.88mm</strong>：平时主要以单屏 9/16 分割为主、很少全屏拉通显示单一画面时，1.7mm 甚至 3.5mm 在实际值守中差异并不明显，能直接节省约 2 万～4 万元。</li>
+<li><strong>解码器优先同品牌原厂，屏幕按预算灵活选</strong>：10 台 NVR 接入对取流兼容性要求较高，解码器建议与 NVR 保持同品牌原厂；拼接屏仅负责 HDMI 显示，预算紧张时可考虑采用京东方/LG 工业面板的商显品牌，约定好 2～3 年质保即可。</li>
+</ul>
+<div class="markdown-alert markdown-alert-tip"><p class="markdown-alert-title"><svg data-component="Octicon" class="octicon octicon-light-bulb mr-2" viewBox="0 0 16 16" version="1.1" width="16" height="16" aria-hidden="true"><path d="M8 1.5c-2.363 0-4 1.69-4 3.75 0 .984.424 1.625.984 2.304l.214.253c.223.264.47.556.673.848.284.411.537.896.621 1.49a.75.75 0 0 1-1.484.211c-.04-.282-.163-.547-.37-.847a8.456 8.456 0 0 0-.542-.68c-.084-.1-.173-.205-.268-.32C3.201 7.75 2.5 6.766 2.5 5.25 2.5 2.31 4.863 0 8 0s5.5 2.31 5.5 5.25c0 1.516-.701 2.5-1.328 3.259-.095.115-.184.22-.268.319-.207.245-.383.453-.541.681-.208.3-.33.565-.37.847a.751.751 0 0 1-1.485-.212c.084-.593.337-1.078.621-1.489.203-.292.45-.584.673-.848.075-.088.147-.173.213-.253.561-.679.985-1.32.985-2.304 0-2.06-1.637-3.75-4-3.75ZM5.75 12h4.5a.75.75 0 0 1 0 1.5h-4.5a.75.75 0 0 1 0-1.5ZM6 15.25a.75.75 0 0 1 .75-.75h2.5a.75.75 0 0 1 0 1.5h-2.5a.75.75 0 0 1-.75-.75Z"></path></svg>Tip</p><p>找供应商询价时，建议在报价清单中明确“交钥匙”边界：是否包含木箱打托物流、上楼搬运、包边收口、税点（如 13% 专票）及现场联调，减少后续辅材与人工增项。</p>
+</div></div>
 <div style="font-size:small;margin-top:8px;float:right;">From John's Blog</div>
 
 <button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
@@ -110,7 +312,7 @@ if(""!=""){
 </script></div>
 </body>
 <script>
-var IconList={'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8zM8 0a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0V.75A.75.75 0 018 0zm0 13a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 018 13zM2.343 2.343a.75.75 0 011.061 0l1.06 1.061a.75.75 0 01-1.06 1.06l-1.06-1.06a.75.75 0 010-1.06zm9.193 9.193a.75.75 0 011.06 0l1.061 1.06a.75.75 0 01-1.06 1.061l-1.061-1.06a.75.75 0 010-1.061zM16 8a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 0116 8zM3 8a.75.75 0 01-.75.75H.75a.75.75 0 010-1.5h1.5A.75.75 0 013 8zm10.657-5.657a.75.75 0 010 1.061l-1.061 1.06a.75.75 0 11-1.06-1.06l1.06-1.06a.75.75 0 011.06 0zm-9.193 9.193a.75.75 0 010 1.06l-1.06 1.061a.75.75 0 11-1.061-1.06l1.06-1.061a.75.75 0 011.061 0z', 'moon': 'M9.598 1.591a.75.75 0 01.785-.175 7 7 0 11-8.967 8.967.75.75 0 01.961-.96 5.5 5.5 0 007.046-7.046.75.75 0 01.175-.786zm1.616 1.945a7 7 0 01-7.678 7.678 5.5 5.5 0 107.678-7.678z', 'sync': 'M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z', 'home': 'M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Zm1.25 1.171a.25.25 0 0 0-.312 0l-5.25 4.2a.25.25 0 0 0-.094.196v7.019c0 .138.112.25.25.25H5.5V8.25a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75v5.25h2.75a.25.25 0 0 0 .25-.25V6.23a.25.25 0 0 0-.094-.195Z', 'github': 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z', 'copy': 'M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z', 'check': 'M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z'};
+var IconList={'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8zM8 0a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0V.75A.75.75 0 018 0zm0 13a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 018 13zM2.343 2.343a.75.75 0 011.061 0l1.06 1.061a.75.75 0 01-1.06 1.06l-1.06-1.06a.75.75 0 010-1.06zm9.193 9.193a.75.75 0 011.06 0l1.061 1.06a.75.75 0 01-1.06 1.061l-1.061-1.06a.75.75 0 010-1.061zM16 8a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 0116 8zM3 8a.75.75 0 01-.75.75H.75a.75.75 0 010-1.5h1.5A.75.75 0 013 8zm10.657-5.657a.75.75 0 010 1.061l-1.061 1.06a.75.75 0 11-1.06-1.06l1.06-1.06a.75.75 0 011.06 0zm-9.193 9.193a.75.75 0 010 1.06l-1.06 1.061a.75.75 0 11-1.061-1.06l1.06-1.061a.75.75 0 011.061 0z', 'moon': 'M9.598 1.591a.75.75 0 01.785-.175 7 7 0 11-8.967 8.967.75.75 0 01.961-.96 5.5 5.5 0 007.046-7.046.75.75 0 01.175-.786zm1.616 1.945a7 7 0 01-7.678 7.678 5.5 5.5 0 107.678-7.678z', 'sync': 'M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z', 'home': 'M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Zm1.25 1.171a.25.25 0 0 0-.312 0l-5.25 4.2a.25.25 0 0 0-.094.196v7.019c0 .138.112.25.25.25H5.5V8.25a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75v5.25h2.75a.25.25 0 0 0 .25-.25V6.23a.25.25 0 0 0-.094-.195Z', 'github': 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z'};
 var utterancesLoad=0;
 
 let themeSettings={
@@ -184,70 +386,7 @@ function iFrameLoading(){
     }
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-    const createClipboardHTML = (codeContent, additionalClasses = '') => `
-        <pre class="notranslate"><code class="notranslate">${codeContent}</code></pre>
-        <div class="clipboard-container position-absolute right-0 top-0 ${additionalClasses}">
-            <clipboard-copy class="ClipboardButton btn m-2 p-0" role="button" style="display: inherit;">
-                <svg height="16" width="16" class="octicon octicon-copy m-2"><path d="${IconList["copy"]}"></path></svg>
-                <svg height="16" width="16" class="octicon octicon-check color-fg-success m-2 d-none"><path d="${IconList["check"]}"></path></svg>
-            </clipboard-copy>
-            <div class="copy-feedback">Copied!</div>
-        </div>
-    `;
 
-    const handleCodeElements = (selector = '') => {
-        document.querySelectorAll(selector).forEach(codeElement => {
-            const codeContent = codeElement.innerHTML;
-            const newStructure = document.createElement('div');
-            newStructure.className = 'snippet-clipboard-content position-relative overflow-auto';
-            newStructure.innerHTML = createClipboardHTML(codeContent);
-
-            const parentElement = codeElement.parentElement;
-            if (selector.includes('highlight')) {
-                parentElement.insertBefore(newStructure, codeElement.nextSibling);
-                parentElement.removeChild(codeElement);
-            } else {
-                parentElement.parentElement.replaceChild(newStructure, parentElement);
-            }
-        });
-    };
-
-    handleCodeElements('pre.notranslate > code.notranslate');
-    handleCodeElements('div.highlight > pre.notranslate');
-
-    let currentFeedback = null;
-    document.querySelectorAll('clipboard-copy').forEach(copyButton => {
-        copyButton.addEventListener('click', () => {
-            const codeContent = copyButton.closest('.snippet-clipboard-content').innerText;
-            const tempTextArea = document.createElement('textarea');
-            tempTextArea.value = codeContent;
-            document.body.appendChild(tempTextArea);
-            tempTextArea.select();
-            document.execCommand('copy');
-            document.body.removeChild(tempTextArea);
-
-            const copyIcon = copyButton.querySelector('.octicon-copy');
-            const checkIcon = copyButton.querySelector('.octicon-check');
-            const copyFeedback = copyButton.nextElementSibling;
-
-            if (currentFeedback && currentFeedback !== copyFeedback) {currentFeedback.style.display = 'none';}
-            currentFeedback = copyFeedback;
-
-            copyIcon.classList.add('d-none');
-            checkIcon.classList.remove('d-none');
-            copyFeedback.style.display = 'block';
-            copyButton.style.borderColor = 'var(--color-success-fg)';
-
-            setTimeout(() => {
-                copyIcon.classList.remove('d-none');
-                checkIcon.classList.add('d-none');
-                copyFeedback.style.display = 'none';
-                copyButton.style.borderColor = '';
-            }, 2000);
-        });
-    });
-});
 
 </script>
 <script src='https://blog.meekdai.com/Gmeek/plugins/GmeekTOC.js'></script><script src='https://blog.meekdai.com/Gmeek/plugins/lightbox.js'></script>
