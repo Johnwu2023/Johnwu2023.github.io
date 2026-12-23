@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html data-color-mode="light" data-dark-theme="dark" data-light-theme="light" lang="zh-CN">
+<head>
+    <meta content="text/html; charset=utf-8" http-equiv="content-type" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link href='https://mirrors.sustech.edu.cn/cdnjs/ajax/libs/Primer/21.0.7/primer.css' rel='stylesheet' />
+    
+    <link rel="icon" href="https://u.cd/avatar.png"><script>
+        let theme = localStorage.getItem("meek_theme") || "light";
+        document.documentElement.setAttribute("data-color-mode", theme);
+    </script>
+<meta name="description" content="# Sony RX100M7（黑卡 7）接入 Microsoft Teams 实现原生 1080p 高清画质指南
+
+> 很多人用索尼黑卡 7（RX100M7）当电脑摄像头开 Teams 会议时，常会遇到画面发糊、有噪点涂抹感、甚至把相机屏幕上的对焦框和电池图标也一并传出去的问题。">
+<meta property="og:title" content="Sony RX100M7 黑卡7 接入 Microsoft Teams 实现原生 1080p 高清画质指南">
+<meta property="og:description" content="# Sony RX100M7（黑卡 7）接入 Microsoft Teams 实现原生 1080p 高清画质指南
+
+> 很多人用索尼黑卡 7（RX100M7）当电脑摄像头开 Teams 会议时，常会遇到画面发糊、有噪点涂抹感、甚至把相机屏幕上的对焦框和电池图标也一并传出去的问题。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://u.cd/post/16.html">
+<meta property="og:image" content="https://u.cd/avatar.png">
+<title>Sony RX100M7 黑卡7 接入 Microsoft Teams 实现原生 1080p 高清画质指南</title>
+
+
+
+</head>
+<style>
+body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;padding: 45px;font-size: 16px;font-family: sans-serif;line-height: 1.25;}
+#header{display:flex;padding-bottom:8px;border-bottom: 1px solid var(--borderColor-muted, var(--color-border-muted));margin-bottom: 16px;}
+#footer {margin-top:64px; text-align: center;font-size: small;}
+
+</style>
+
+<style>
+.postTitle{margin: auto 0;font-size:40px;font-weight:bold;}
+.title-right{display:flex;margin:auto 0 0 auto;}
+.title-right .circle{padding: 14px 16px;margin-right:8px;}
+#postBody{border-bottom: 1px solid var(--color-border-default);padding-bottom:36px;}
+#postBody hr{height:2px;}
+#cmButton{height:48px;margin-top:48px;}
+#comments{margin-top:64px;}
+.g-emoji{font-size:24px;}
+@media (max-width: 600px) {
+    body {padding: 8px;}
+    .postTitle{font-size:24px;}
+}
+
+</style>
+<style>html{overflow-x:hidden!important;} html[data-color-mode='light']{background-color:#ffffff!important;background-image:linear-gradient(rgba(0,0,0,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,0.05) 1px,transparent 1px)!important;background-size:24px 24px!important;} html[data-color-mode='dark']{background-color:#0d1117!important;background-image:linear-gradient(rgba(255,255,255,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.05) 1px,transparent 1px)!important;background-size:24px 24px!important;} body{background:transparent!important;} .markdown-body{line-height:1.8;font-size:15.5px;overflow-wrap:break-word;} .markdown-body img{border-radius:8px;cursor:zoom-in;transition:transform 0.2s ease;} .markdown-body pre,.markdown-body .highlight pre{border-radius:10px!important;border:1px solid rgba(128,128,128,0.15);} .markdown-body table{display:block!important;width:100%!important;max-width:100%!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch;} @media (max-width:768px){.markdown-body table{font-size:13px!important;white-space:nowrap!important;}} .toc{position:fixed!important;top:100px!important;right:calc(50% - 620px)!important;width:230px!important;max-height:75vh!important;overflow-y:auto!important;padding:16px!important;border-radius:12px!important;box-shadow:0 4px 20px rgba(0,0,0,0.06)!important;border:1px solid rgba(128,128,128,0.15)!important;} html[data-color-mode='light'] .toc{background:rgba(255,255,255,0.92)!important;backdrop-filter:blur(8px);} html[data-color-mode='dark'] .toc{background:rgba(22,27,34,0.92)!important;backdrop-filter:blur(8px);} @media (max-width:1280px){.toc{right:20px!important;}} @media (max-width:1080px){.toc{display:none!important;}}</style>
+
+
+
+<body>
+    <div id="header">
+<h1 class="postTitle">Sony RX100M7 黑卡7 接入 Microsoft Teams 实现原生 1080p 高清画质指南</h1>
+<div class="title-right">
+    <a href="https://u.cd" id="buttonHome" class="btn btn-invisible circle" title="首页">
+        <svg class="octicon" width="16" height="16">
+            <path id="pathHome" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+    
+
+    <a class="btn btn-invisible circle" onclick="modeSwitch();" title="切换主题">
+        <svg class="octicon" width="16" height="16" >
+            <path id="themeSwitch" fill-rule="evenodd"></path>
+        </svg>
+    </a>
+
+</div>
+</div>
+    <div id="content">
+<div class="markdown-body" id="postBody"><h1>Sony RX100M7（黑卡 7）接入 Microsoft Teams 实现原生 1080p 高清画质指南</h1>
+<blockquote>
+<p>很多人用索尼黑卡 7（RX100M7）当电脑摄像头开 Teams 会议时，常会遇到画面发糊、有噪点涂抹感、甚至把相机屏幕上的对焦框和电池图标也一并传出去的问题。其实只要避开老旧的 USB 推流模式，并在 <strong>硬件链路、相机端、补光与 Teams 端</strong> 锁定正确的参数，就能稳定输出锐利的原生 1080p 高清画面。</p>
+</blockquote>
+<h3>本文实测设备清单</h3>
+<ul>
+<li><strong>相机</strong>：Sony RX100M7（黑卡 7）</li>
+<li><strong>视频采集卡</strong>：Magewell（美乐威）USB Capture HDMI 4K Pro</li>
+<li><strong>面部补光灯</strong>：Godox（神牛）LE200Bi 双色温 LED 补光灯</li>
+<li><strong>会议软件</strong>：Microsoft Teams（Windows 桌面端）</li>
+</ul>
+<hr>
+<h2>一、 硬件链路：必须走 Micro HDMI + USB 3.0 采集卡</h2>
+<ol>
+<li>
+<p><strong>弃用单根 USB 直连</strong><br>
+RX100M7 的 Micro USB 接口搭配索尼官方 Imaging Edge Webcam 软件，最高仅输出约 <code class="notranslate">1024×576</code> 的低分辨率画面，无论怎么调参数都会发糊。</p>
+</li>
+<li>
+<p><strong>规范的硬件连接</strong></p>
+<ul>
+<li><strong>视频线材</strong>：支持 HDMI 2.0 规格的 <strong>Micro HDMI（D 型）转标准 HDMI（A 型）</strong> 数据线。</li>
+<li><strong>视频采集卡</strong>：将 <strong>Magewell 4K USB Pro</strong> 直接插在电脑主板的 <strong>USB 3.0/3.2 接口</strong>（切勿插在 USB 2.0 扩展坞或机箱前置老化接口上，否则带宽受限会被迫降级）。美乐威采集卡的优势在于免驱、低延迟且色彩还原稳定，能吃满相机的纯净 HDMI 信号。</li>
+<li><strong>供电与散热（长会必备）</strong>：连续输出信号发热量较大，建议搭配 <strong>NP-BX1 假电池（DC 供电）</strong> 或外接 USB 持续供电，并<strong>翻开 LCD 屏幕</strong>辅助机身散热。</li>
+</ul>
+</li>
+</ol>
+<p><em>验证方法</em>：打开 Windows 自带的 <strong>「相机（Camera）」App</strong> 切换到美乐威采集卡，点击右上角齿轮图标查看「视频质量」，确保能看到并选中 <strong><code class="notranslate">1080p</code> 或 <code class="notranslate">2160p (4K)</code></strong>。</p>
+<hr>
+<h2>二、 相机端与补光设置：锁定“纯净输出”与通透肤色</h2>
+<p>如果电脑端能看到对焦框或文字信息，相机往往会自动降级输出分辨率；此外室内暗光导致 ISO 飙升，也会引发强烈的机内降噪涂抹感。配合 <strong>Godox LE200Bi</strong> 补光灯，按以下 4 步一次性调准：</p>
+<h3>1. 切换至视频档并关闭 HDMI 信息叠加</h3>
+<ul>
+<li>将顶部模式拨盘旋转至 <strong>动态影像（电影胶片图标）</strong> 档。</li>
+<li>按 <code class="notranslate">MENU</code> → <code class="notranslate">设置（黄色工具箱图标）</code> → <strong><code class="notranslate">HDMI 设置</code></strong>：
+<ul>
+<li><strong><code class="notranslate">HDMI 信息显示</code></strong>：设为 <strong><code class="notranslate">关</code></strong>（去除屏幕上所有参数图标，解除分辨率降级限制）。</li>
+<li><strong><code class="notranslate">HDMI 分辨率</code></strong>：设为 <strong><code class="notranslate">2160p/1080p</code></strong>（切勿选 <code class="notranslate">1080i</code> 隔行扫描，否则边缘会有明显锯齿和重影）。</li>
+<li><strong><code class="notranslate">4K 输出选择</code></strong>：设为 <strong><code class="notranslate">仅限 HDMI</code></strong>（向采集卡输出最高规格超采样信号，同时大幅降低机身发热）。</li>
+</ul>
+</li>
+</ul>
+<p><em>验证方法</em>：电脑端预览画面铺满 16:9 比例，没有任何相机参数文字或对焦框。</p>
+<h3>2. 开启连续眼部追焦（防止人动就脱焦）</h3>
+<ul>
+<li>在视频档按 <code class="notranslate">MENU</code> → <code class="notranslate">拍摄设置 1</code>：
+<ul>
+<li><strong><code class="notranslate">对焦模式</code></strong>：设为 <strong><code class="notranslate">连续 AF (AF-C)</code></strong>。</li>
+<li><strong><code class="notranslate">人脸/眼部 AF 设置</code></strong>：将 <strong><code class="notranslate">脸部/眼部优先</code></strong> 设为 <strong><code class="notranslate">开</code></strong>。</li>
+</ul>
+</li>
+</ul>
+<p><em>验证方法</em>：观察相机小屏幕，人物眼睛周围出现绿色实时追踪框，身体前后微动时焦点始终锁死在眼睛上。</p>
+<h3>3. 锁定 24mm 广角端、手动曝光与 LE200Bi 补光</h3>
+<ul>
+<li><strong>保持 24mm 广角端</strong>：RX100M7 广角端最大光圈为 <code class="notranslate">f/2.8</code>，一旦拉长焦光圈会缩到 <code class="notranslate">f/4.5</code>，进光量减半。建议保持广角端，把相机摆近一点。</li>
+<li><strong>补光灯与色温匹配</strong>：<strong>Godox LE200Bi</strong> 放在镜头斜上方（或正前方偏高一点）打亮面部。室内建议将色温固定在 <strong><code class="notranslate">5000K～5600K</code></strong>（日光白光），亮度根据距离调至柔和不刺眼；同时将相机白平衡从「自动」改为手动 <strong><code class="notranslate">K 色温</code></strong>，设为与补光灯一致的数值（如 <code class="notranslate">5200K</code>），避免画面发黄或肤色偏绿。</li>
+<li><strong>锁定快门、光圈与 ISO 上限</strong>：将视频曝光模式设为 <strong>手动曝光（M 档）</strong>，光圈开最大 <strong><code class="notranslate">f/2.8</code></strong>，快门速度固定 <strong><code class="notranslate">1/50</code> 或 <code class="notranslate">1/60</code></strong>（防室内灯光频闪）；进入 <code class="notranslate">ISO 设置</code> 将 <strong>ISO 自动上限限制在 <code class="notranslate">800～1600</code></strong>。有了 LE200Bi 的充足补光，ISO 甚至可以压到 <code class="notranslate">100～400</code>，画质极度纯净。</li>
+</ul>
+<p><em>验证方法</em>：相机屏幕显示的 ISO 数值稳定在低位，画面皮肤细节和发丝清晰，暗部无明显彩色噪点涂抹。</p>
+<h3>4. 擦拭前镜片并调高耐热阈值</h3>
+<ul>
+<li>用超细纤维镜头布轻擦镜头前镜片，去除开关机缩回时误触留下的指纹油膜（油膜会导致整张画面发雾、锐度暴跌）。</li>
+<li>进入 <code class="notranslate">MENU</code> → <code class="notranslate">设置</code> → <strong><code class="notranslate">自动关机温度</code></strong> 设为 <strong><code class="notranslate">高</code></strong>，防止长时间开会过热自动关机。</li>
+</ul>
+<hr>
+<h2>三、 Microsoft Teams 端：解除软件画质压缩</h2>
+<h3>1. 关闭“柔焦”与“虚拟背景”（最影响锐度）</h3>
+<ul>
+<li>打开 Teams 右上角 <code class="notranslate">...</code> → <strong>设置 → 设备</strong>，在「摄像头」下方，<strong>关闭「柔焦（Soft focus）」和「调整亮度」</strong>。</li>
+<li>会议中尽量使用真实背景，<strong>关闭「背景模糊/虚拟背景」</strong>（Teams 实时人像抠图会大幅拉低清晰度并导致人物边缘发虚）。</li>
+</ul>
+<h3>2. 开启硬件加速并核对实际发送分辨率</h3>
+<ul>
+<li>进入 Teams <strong>设置 → 常规</strong>，确保<strong>未勾选</strong>「禁用 GPU 硬件加速」。</li>
+<li>进入正式会议后，点击顶部 <code class="notranslate">...</code> → <strong>通话健康状况（Call health）</strong>，展开「视频」栏查看 <strong>「发送分辨率」</strong> 和 <strong>「发送帧率」</strong>。</li>
+</ul>
+<p><em>验证方法</em>：只要上传网络稳定，「发送分辨率」会锁定在 <strong><code class="notranslate">1920×1080</code>（1080p）</strong>，帧率稳定在 <strong><code class="notranslate">24～30 fps</code></strong>，这就是 Teams 协议目前支持的最高原生清晰度。</p>
+<hr>
+<h2>四、 进阶技巧：用 OBS 虚拟摄像头绕过兼容性限制（可选）</h2>
+<p>虽然 Magewell 采集卡的硬件兼容性已经非常强，但如果遇到 Teams 协商 4K 输入时意外回退到 720p 的情况，可以通过 OBS 中转锁定标准 1080p 输出：</p>
+<ol>
+<li>安装 <strong>OBS Studio</strong>，添加「视频采集设备」选择美乐威采集卡。</li>
+<li>将分辨率/帧率类型改为 <strong>自定义</strong>，手动锁定分辨率 <strong><code class="notranslate">1920x1080</code></strong>、帧率 <strong><code class="notranslate">30</code></strong>、视频格式 <strong><code class="notranslate">NV12</code></strong>（或 <strong><code class="notranslate">YUY2</code></strong>），顺便还能稍微裁剪构图。</li>
+<li>点击 OBS 右下角 <strong>「启动虚拟摄像机」</strong>，然后在 Teams 设备设置中选择 <strong><code class="notranslate">OBS Virtual Camera</code></strong>。这样喂给 Teams 的是标准 1080p 无压缩流，彻底避免分辨率回退。</li>
+</ol>
+<hr>
+<h2>快速自检清单</h2>
+<markdown-accessiblity-table><table role="table">
+<thead>
+<tr>
+<th align="left">检查项</th>
+<th align="left">正确状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left">连接方式</td>
+<td align="left">Micro HDMI + <strong>Magewell 4K USB Pro</strong>（直插主板后置 USB 3.0+ 口）</td>
+</tr>
+<tr>
+<td align="left">相机档位</td>
+<td align="left">顶部拨盘处于「动态影像（视频）」档</td>
+</tr>
+<tr>
+<td align="left">HDMI 信息显示</td>
+<td align="left"><strong>关</strong>（电脑端无参数文字与对焦框）</td>
+</tr>
+<tr>
+<td align="left">HDMI 分辨率</td>
+<td align="left"><code class="notranslate">2160p/1080p</code>（非 <code class="notranslate">1080i</code>）</td>
+</tr>
+<tr>
+<td align="left">补光与曝光</td>
+<td align="left"><strong>Godox LE200Bi</strong>（<code class="notranslate">5200K</code>）+ <code class="notranslate">AF-C</code> 眼部优先 + <code class="notranslate">24mm</code> <code class="notranslate">f/2.8</code> + <code class="notranslate">1/50</code> + 低 ISO</td>
+</tr>
+<tr>
+<td align="left">Teams 设置</td>
+<td align="left">关闭柔焦、调整亮度、虚拟背景；开启 GPU 硬件加速</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table></div>
+<div style="font-size:small;margin-top:8px;float:right;">From John's Blog</div>
+
+<button class="btn btn-block" type="button" onclick="openComments()" id="cmButton">评论</button>
+<div class="comments" id="comments"></div>
+
+</div>
+    <div id="footer"><div id="footer1">Copyright © <span id="copyrightYear"></span> <a href="https://u.cd">John's Blog</a></div>
+<div id="footer2">
+    <span id="runday"></span><span>Powered by <a href="https://meekdai.com/Gmeek.html" target="_blank">Gmeek</a></span>
+</div>
+
+<script>
+var now=new Date();
+document.getElementById("copyrightYear").innerHTML=now.getFullYear();
+
+if(""!=""){
+    var startSite=new Date("");
+    var diff=now.getTime()-startSite.getTime();
+    var diffDay=Math.floor(diff/(1000*60*60*24));
+    document.getElementById("runday").innerHTML="网站运行 "+diffDay+" 天"+" • ";
+}
+</script></div>
+</body>
+<script>
+var IconList={'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8zM8 0a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0V.75A.75.75 0 018 0zm0 13a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 018 13zM2.343 2.343a.75.75 0 011.061 0l1.06 1.061a.75.75 0 01-1.06 1.06l-1.06-1.06a.75.75 0 010-1.06zm9.193 9.193a.75.75 0 011.06 0l1.061 1.06a.75.75 0 01-1.06 1.061l-1.061-1.06a.75.75 0 010-1.061zM16 8a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 0116 8zM3 8a.75.75 0 01-.75.75H.75a.75.75 0 010-1.5h1.5A.75.75 0 013 8zm10.657-5.657a.75.75 0 010 1.061l-1.061 1.06a.75.75 0 11-1.06-1.06l1.06-1.06a.75.75 0 011.06 0zm-9.193 9.193a.75.75 0 010 1.06l-1.06 1.061a.75.75 0 11-1.061-1.06l1.06-1.061a.75.75 0 011.061 0z', 'moon': 'M9.598 1.591a.75.75 0 01.785-.175 7 7 0 11-8.967 8.967.75.75 0 01.961-.96 5.5 5.5 0 007.046-7.046.75.75 0 01.175-.786zm1.616 1.945a7 7 0 01-7.678 7.678 5.5 5.5 0 107.678-7.678z', 'sync': 'M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z', 'home': 'M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Zm1.25 1.171a.25.25 0 0 0-.312 0l-5.25 4.2a.25.25 0 0 0-.094.196v7.019c0 .138.112.25.25.25H5.5V8.25a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75v5.25h2.75a.25.25 0 0 0 .25-.25V6.23a.25.25 0 0 0-.094-.195Z', 'github': 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z'};
+var utterancesLoad=0;
+
+let themeSettings={
+    "dark": ["dark","moon","#00f0ff","dark-blue"],
+    "light": ["light","sun","#ff5000","github-light"],
+    "auto": ["auto","sync","","preferred-color-scheme"]
+};
+function changeTheme(mode, icon, color, utheme){
+    document.documentElement.setAttribute("data-color-mode",mode);
+    document.getElementById("themeSwitch").setAttribute("d",value=IconList[icon]);
+    document.getElementById("themeSwitch").parentNode.style.color=color;
+    if(utterancesLoad==1){utterancesTheme(utheme);}
+}
+function modeSwitch(){
+    let currentMode=document.documentElement.getAttribute('data-color-mode');
+    let newMode = currentMode === "light" ? "dark" : currentMode === "dark" ? "auto" : "light";
+    localStorage.setItem("meek_theme", newMode);
+    if(themeSettings[newMode]){
+        changeTheme(...themeSettings[newMode]);
+    }
+}
+function utterancesTheme(theme){
+    const message={type:'set-theme',theme: theme};
+    const iframe=document.getElementsByClassName('utterances-frame')[0];
+    iframe.contentWindow.postMessage(message,'https://utteranc.es');
+}
+if(themeSettings[theme]){changeTheme(...themeSettings[theme]);}
+console.log("\n %c Gmeek last https://github.com/Meekdai/Gmeek \n","padding:5px 0;background:#02d81d;color:#fff");
+</script>
+
+<script>
+document.getElementById("pathHome").setAttribute("d",IconList["home"]);
+
+
+
+
+function openComments(){
+    cm=document.getElementById("comments");
+    cmButton=document.getElementById("cmButton");
+    cmButton.disabled=true;
+    cmButton.innerHTML="loading";
+    span=document.createElement("span");
+    span.setAttribute("class","AnimatedEllipsis");
+    cmButton.appendChild(span);
+
+    script=document.createElement("script");
+    script.setAttribute("src","https://utteranc.es/client.js");
+    script.setAttribute("repo","Johnwu2023/Johnwu2023.github.io");
+    script.setAttribute("issue-term","title");
+    
+    if(localStorage.getItem("meek_theme")=="dark"){script.setAttribute("theme","dark-blue");}
+    else if(localStorage.getItem("meek_theme")=="light") {script.setAttribute("theme","github-light");}
+    else{script.setAttribute("theme","preferred-color-scheme");}
+    
+    script.setAttribute("crossorigin","anonymous");
+    script.setAttribute("async","");
+    cm.appendChild(script);
+
+    int=self.setInterval("iFrameLoading()",200);
+}
+
+function iFrameLoading(){
+    var utterances=document.getElementsByClassName('utterances');
+    if(utterances.length==1){
+        if(utterances[0].style.height!=""){
+            utterancesLoad=1;
+            int=window.clearInterval(int);
+            document.getElementById("cmButton").style.display="none";
+            console.log("utterances Load OK");
+        }
+    }
+}
+
+
+
+</script>
+<script src='https://blog.meekdai.com/Gmeek/plugins/GmeekTOC.js'></script><script src='https://blog.meekdai.com/Gmeek/plugins/lightbox.js'></script>
+
+</html>
