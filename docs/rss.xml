@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>John's Blog</title><link>https://u.cd</link><description>记录&amp;折腾</description><copyright>John's Blog</copyright><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><image><url>https://u.cd/avatar.png</url><title>avatar</title><link>https://u.cd</link></image><lastBuildDate>Wed, 23 Dec 2026 01:33:57 +0000</lastBuildDate><managingEditor>John's Blog</managingEditor><ttl>60</ttl><webMaster>John's Blog</webMaster><item><title>金蝶 KIS 云专业版报错“当前使用的功能与其他功能或者其他用户有冲突”排查与解决方法</title><link>https://u.cd/post/17.html</link><description>## 问题现象
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" version="2.0"><channel><title>John's Blog</title><link>https://u.cd</link><description>记录&amp;折腾</description><copyright>John's Blog</copyright><docs>http://www.rssboard.org/rss-specification</docs><generator>python-feedgen</generator><image><url>https://u.cd/avatar.png</url><title>avatar</title><link>https://u.cd</link></image><lastBuildDate>Wed, 23 Dec 2026 01:35:52 +0000</lastBuildDate><managingEditor>John's Blog</managingEditor><ttl>60</ttl><webMaster>John's Blog</webMaster><item><title>金蝶 KIS 云专业版报错“当前使用的功能与其他功能或者其他用户有冲突”排查与解决方法</title><link>https://u.cd/post/17.html</link><description>## 问题现象
 
 在使用金蝶 KIS 云专业版进行日常财务或业务操作时，系统突然弹出提示：
 
@@ -38,4 +38,4 @@ Set-SmbServerConfiguration -RequireSecuritySignature $false -Force
 ```
 Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Services\LanmanWorkstation\Parameters' -Name 'RequireSecureNegotiate' -Value 0 -Type Dword -Force
 
-```。</description><guid isPermaLink="true">https://u.cd/post/2.html</guid><pubDate>Mon, 14 Dec 2026 05:22:22 +0000</pubDate></item><item><title>Today I have U.cd. So nice</title><link>https://u.cd/post/1.html</link><description>Today I have U.cd. So nice。</description><guid isPermaLink="true">https://u.cd/post/1.html</guid><pubDate>Mon, 14 Dec 2026 04:21:33 +0000</pubDate></item></channel></rss>
+```。</description><guid isPermaLink="true">https://u.cd/post/2.html</guid><pubDate>Mon, 14 Dec 2026 05:22:22 +0000</pubDate></item><item><title>So Nice Day</title><link>https://u.cd/post/1.html</link><description>So Nice Day！。</description><guid isPermaLink="true">https://u.cd/post/1.html</guid><pubDate>Mon, 14 Dec 2026 04:21:33 +0000</pubDate></item></channel></rss>
