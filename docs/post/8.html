@@ -17,7 +17,7 @@
 <meta property="og:url" content="https://u.cd/post/8.html">
 <meta property="og:image" content="https://u.cd/avatar.png">
 <title>AI监控、Docker、Frigate、Ollama</title>
-
+<link href="//unpkg.com/@wooorm/starry-night@2.1.1/style/both.css" rel="stylesheet" />
 
 
 </head>
@@ -41,7 +41,17 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
     body {padding: 8px;}
     .postTitle{font-size:24px;}
 }
-
+.copy-feedback {
+    display: none;
+    position: absolute;
+    top: 10px;
+    right: 50px;
+    color: var(--color-fg-on-emphasis);
+    background-color: var(--color-fg-muted);
+    border-radius: 3px;
+    padding: 5px 8px;
+    font-size: 12px;
+}
 </style>
 <style>html{overflow-x:hidden!important;} html[data-color-mode='light']{background-color:#ffffff!important;background-image:linear-gradient(rgba(0,0,0,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,0.05) 1px,transparent 1px)!important;background-size:24px 24px!important;} html[data-color-mode='dark']{background-color:#0d1117!important;background-image:linear-gradient(rgba(255,255,255,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.05) 1px,transparent 1px)!important;background-size:24px 24px!important;} body{background:transparent!important;} .markdown-body{line-height:1.8;font-size:15.5px;overflow-wrap:break-word;} .markdown-body img{border-radius:8px;cursor:zoom-in;transition:transform 0.2s ease;} .markdown-body pre,.markdown-body .highlight pre{border-radius:10px!important;border:1px solid rgba(128,128,128,0.15);} .markdown-body table{display:block!important;width:100%!important;max-width:100%!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch;} @media (max-width:768px){.markdown-body table{font-size:13px!important;white-space:nowrap!important;}} .toc{position:fixed!important;top:100px!important;right:calc(50% - 620px)!important;width:230px!important;max-height:75vh!important;overflow-y:auto!important;padding:16px!important;border-radius:12px!important;box-shadow:0 4px 20px rgba(0,0,0,0.06)!important;border:1px solid rgba(128,128,128,0.15)!important;} html[data-color-mode='light'] .toc{background:rgba(255,255,255,0.92)!important;backdrop-filter:blur(8px);} html[data-color-mode='dark'] .toc{background:rgba(22,27,34,0.92)!important;backdrop-filter:blur(8px);} @media (max-width:1280px){.toc{right:20px!important;}} @media (max-width:1080px){.toc{display:none!important;}}</style><style>.markdown-alert{padding:0.5rem 1rem;margin-bottom:1rem;border-left:.25em solid var(--borderColor-default,var(--color-border-default));}.markdown-alert .markdown-alert-title {display:flex;font-weight:var(--base-text-weight-medium,500);align-items:center;line-height:1;}.markdown-alert>:first-child {margin-top:0;}.markdown-alert>:last-child {margin-bottom:0;}</style><style>.markdown-alert.markdown-alert-note {border-left-color:var(--borderColor-accent-emphasis, var(--color-accent-emphasis));background-color:var(--color-accent-subtle);}.markdown-alert.markdown-alert-note .markdown-alert-title {color: var(--fgColor-accent,var(--color-accent-fg));}</style><style>.markdown-alert.markdown-alert-tip {border-left-color:var(--borderColor-success-emphasis, var(--color-success-emphasis));background-color:var(--color-success-subtle);}.markdown-alert.markdown-alert-tip .markdown-alert-title {color: var(--fgColor-success,var(--color-success-fg));}</style>
 
@@ -73,16 +83,14 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <h2>第一步：准备 Ubuntu 基础环境与显卡解码补丁</h2>
 <p>确保宿主机已安装 Ubuntu Server 22.04/24.04、NVIDIA 驱动、Docker 及 <code class="notranslate">nvidia-container-toolkit</code>。</p>
 <h3>1. 验证容器能否调用 5070 Ti</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate">docker run --rm --gpus all nvidia/cuda:12.4.1-base-ubuntu22.04 nvidia-smi
-</code></pre>
+<div class="highlight highlight-source-shell"><pre class="notranslate">docker run --rm --gpus all nvidia/cuda:12.4.1-base-ubuntu22.04 nvidia-smi</pre></div>
 <blockquote>
 <p><strong>验证标准</strong>：终端正常打印出 RTX 5070 Ti 及 16GB 显存信息，说明 GPU 穿透成功。</p>
 </blockquote>
 <h3>2. 解除消费级显卡的硬解码路数限制（64 路必做）</h3>
 <p>NVIDIA 消费级显卡默认限制同时硬解码（NVDEC）会话数，上 64 路前需在宿主机打开源补丁：</p>
-<pre lang="bash" class="notranslate"><code class="notranslate">git clone [https://github.com/keylase/nvidia-patch.git](https://github.com/keylase/nvidia-patch.git)
-cd nvidia-patch &amp;&amp; sudo bash patch.sh
-</code></pre>
+<div class="highlight highlight-source-shell"><pre class="notranslate">git clone [https://github.com/keylase/nvidia-patch.git](https://github.com/keylase/nvidia-patch.git)
+<span class="pl-c1">cd</span> nvidia-patch <span class="pl-k">&amp;&amp;</span> sudo bash patch.sh</pre></div>
 <blockquote>
 <p><strong>验证标准</strong>：脚本输出 <code class="notranslate">Patched successfully!</code> 且无报错。</p>
 </blockquote>
@@ -91,65 +99,62 @@ cd nvidia-patch &amp;&amp; sudo bash patch.sh
 <hr>
 <h2>第二步：一键拉起核心服务（Web 后台 + MQTT + 视觉大模型）</h2>
 <h3>1. 创建项目目录与基础配置文件</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate">mkdir -p /opt/ai-monitor/{frigate/config,frigate/storage,mosquitto/config,ollama}
-cat &lt;&lt; 'EOF' &gt; /opt/ai-monitor/mosquitto/config/mosquitto.conf
-listener 1883
-allow_anonymous true
-EOF
-</code></pre>
+<div class="highlight highlight-source-shell"><pre class="notranslate">mkdir -p /opt/ai-monitor/{frigate/config,frigate/storage,mosquitto/config,ollama}
+cat <span class="pl-s"><span class="pl-k">&lt;&lt;</span> '<span class="pl-k">EOF</span>' &gt; /opt/ai-monitor/mosquitto/config/mosquitto.conf</span>
+<span class="pl-s">listener 1883</span>
+<span class="pl-s">allow_anonymous true</span>
+<span class="pl-s"><span class="pl-k">EOF</span></span></pre></div>
 <h3>2. 创建 <code class="notranslate">/opt/ai-monitor/docker-compose.yml</code></h3>
-<pre lang="yaml" class="notranslate"><code class="notranslate">services:
-  mosquitto:
-    image: eclipse-mosquitto:2
-    container_name: mosquitto
-    restart: unless-stopped
-    ports:
-      - "1883:1883"
-    volumes:
-      - ./mosquitto/config:/mosquitto/config
+<div class="highlight highlight-source-yaml"><pre class="notranslate"><span class="pl-ent">services</span>:
+  <span class="pl-ent">mosquitto</span>:
+    <span class="pl-ent">image</span>: <span class="pl-s">eclipse-mosquitto:2</span>
+    <span class="pl-ent">container_name</span>: <span class="pl-s">mosquitto</span>
+    <span class="pl-ent">restart</span>: <span class="pl-s">unless-stopped</span>
+    <span class="pl-ent">ports</span>:
+      - <span class="pl-s"><span class="pl-pds">"</span>1883:1883<span class="pl-pds">"</span></span>
+    <span class="pl-ent">volumes</span>:
+      - <span class="pl-s">./mosquitto/config:/mosquitto/config</span>
 
-  frigate:
-    image: ghcr.io/blakeblackshear/frigate:stable-tensorrt
-    container_name: frigate
-    privileged: true
-    restart: unless-stopped
-    shm_size: "2gb" # 64路建议给到 2GB~4GB 共享内存
-    deploy:
-      resources:
-        reservations:
-          devices:
-            - driver: nvidia
-              count: 1
-              capabilities: [gpu]
-    volumes:
-      - /etc/localtime:/etc/localtime:ro
-      - ./frigate/config:/config
-      - ./frigate/storage:/media/frigate
-    ports:
-      - "5000:5000"   # Web 管理后台端口
-      - "8554:8554"   # RTSP 转发端口
-    environment:
-      - YOLO_MODELS=yolov7-320 # 首次启动自动构建 TensorRT 引擎
+  <span class="pl-ent">frigate</span>:
+    <span class="pl-ent">image</span>: <span class="pl-s">ghcr.io/blakeblackshear/frigate:stable-tensorrt</span>
+    <span class="pl-ent">container_name</span>: <span class="pl-s">frigate</span>
+    <span class="pl-ent">privileged</span>: <span class="pl-c1">true</span>
+    <span class="pl-ent">restart</span>: <span class="pl-s">unless-stopped</span>
+    <span class="pl-ent">shm_size</span>: <span class="pl-s"><span class="pl-pds">"</span>2gb<span class="pl-pds">"</span></span> <span class="pl-c"><span class="pl-c">#</span> 64路建议给到 2GB~4GB 共享内存</span>
+    <span class="pl-ent">deploy</span>:
+      <span class="pl-ent">resources</span>:
+        <span class="pl-ent">reservations</span>:
+          <span class="pl-ent">devices</span>:
+            - <span class="pl-ent">driver</span>: <span class="pl-s">nvidia</span>
+              <span class="pl-ent">count</span>: <span class="pl-c1">1</span>
+              <span class="pl-ent">capabilities</span>: <span class="pl-s">[gpu]</span>
+    <span class="pl-ent">volumes</span>:
+      - <span class="pl-s">/etc/localtime:/etc/localtime:ro</span>
+      - <span class="pl-s">./frigate/config:/config</span>
+      - <span class="pl-s">./frigate/storage:/media/frigate</span>
+    <span class="pl-ent">ports</span>:
+      - <span class="pl-s"><span class="pl-pds">"</span>5000:5000<span class="pl-pds">"</span></span>   <span class="pl-c"><span class="pl-c">#</span> Web 管理后台端口</span>
+      - <span class="pl-s"><span class="pl-pds">"</span>8554:8554<span class="pl-pds">"</span></span>   <span class="pl-c"><span class="pl-c">#</span> RTSP 转发端口</span>
+    <span class="pl-ent">environment</span>:
+      - <span class="pl-s">YOLO_MODELS=yolov7-320 </span><span class="pl-c"><span class="pl-c">#</span> 首次启动自动构建 TensorRT 引擎</span>
 
-  ollama:
-    image: ollama/ollama:latest
-    container_name: ollama
-    restart: unless-stopped
-    deploy:
-      resources:
-        reservations:
-          devices:
-            - driver: nvidia
-              count: 1
-              capabilities: [gpu]
-    volumes:
-      - ./ollama:/root/.ollama
-    ports:
-      - "11434:11434"
-</code></pre>
+  <span class="pl-ent">ollama</span>:
+    <span class="pl-ent">image</span>: <span class="pl-s">ollama/ollama:latest</span>
+    <span class="pl-ent">container_name</span>: <span class="pl-s">ollama</span>
+    <span class="pl-ent">restart</span>: <span class="pl-s">unless-stopped</span>
+    <span class="pl-ent">deploy</span>:
+      <span class="pl-ent">resources</span>:
+        <span class="pl-ent">reservations</span>:
+          <span class="pl-ent">devices</span>:
+            - <span class="pl-ent">driver</span>: <span class="pl-s">nvidia</span>
+              <span class="pl-ent">count</span>: <span class="pl-c1">1</span>
+              <span class="pl-ent">capabilities</span>: <span class="pl-s">[gpu]</span>
+    <span class="pl-ent">volumes</span>:
+      - <span class="pl-s">./ollama:/root/.ollama</span>
+    <span class="pl-ent">ports</span>:
+      - <span class="pl-s"><span class="pl-pds">"</span>11434:11434<span class="pl-pds">"</span></span></pre></div>
 <h3>3. 启动服务</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate">cd /opt/ai-monitor &amp;&amp; docker compose up -d
-</code></pre>
+<div class="highlight highlight-source-shell"><pre class="notranslate"><span class="pl-c1">cd</span> /opt/ai-monitor <span class="pl-k">&amp;&amp;</span> docker compose up -d</pre></div>
 <blockquote>
 <p><strong>验证标准</strong>：执行 <code class="notranslate">docker compose ps</code> 确认三个容器均为 <code class="notranslate">Up</code> 状态；浏览器打开 <code class="notranslate">http://&lt;服务器IP&gt;:5000</code>，能正常进入 Frigate 的 Web 后台（右上角设置可切换为简体中文）。</p>
 </blockquote>
@@ -157,65 +162,63 @@ EOF
 <h2>第三步：接入摄像头与画警戒区域</h2>
 <h3>1. 编辑 <code class="notranslate">/opt/ai-monitor/frigate/config/config.yml</code></h3>
 <p>先配 2 路测试，跑通后再批量复制：</p>
-<pre lang="yaml" class="notranslate"><code class="notranslate">mqtt:
-  enabled: true
-  host: mosquitto
+<div class="highlight highlight-source-yaml"><pre class="notranslate"><span class="pl-ent">mqtt</span>:
+  <span class="pl-ent">enabled</span>: <span class="pl-c1">true</span>
+  <span class="pl-ent">host</span>: <span class="pl-s">mosquitto</span>
 
-# 启用 5070 Ti TensorRT 推理
-detectors:
-  tensorrt:
-    type: tensorrt
-    device: 0
+<span class="pl-c"><span class="pl-c">#</span> 启用 5070 Ti TensorRT 推理</span>
+<span class="pl-ent">detectors</span>:
+  <span class="pl-ent">tensorrt</span>:
+    <span class="pl-ent">type</span>: <span class="pl-s">tensorrt</span>
+    <span class="pl-ent">device</span>: <span class="pl-c1">0</span>
 
-# 启用 NVIDIA 硬件解码，大幅降低 CPU 占用
-# 若前端摄像头为 H.265 码流，请改为 preset-nvidia-h265 或按摄像头单独指定
-ffmpeg:
-  hwaccel_args: preset-nvidia-h264
+<span class="pl-c"><span class="pl-c">#</span> 启用 NVIDIA 硬件解码，大幅降低 CPU 占用</span>
+<span class="pl-c"><span class="pl-c">#</span> 若前端摄像头为 H.265 码流，请改为 preset-nvidia-h265 或按摄像头单独指定</span>
+<span class="pl-ent">ffmpeg</span>:
+  <span class="pl-ent">hwaccel_args</span>: <span class="pl-s">preset-nvidia-h264</span>
 
-cameras:
-  # 示例1：通道/仓库（查人员闯入）—— 用子码流检测，省算力
-  warehouse_01:
-    ffmpeg:
-      inputs:
-        - path: rtsp://admin:密码@192.168.1.103:554/Streaming/Channels/102
-          roles:
-            - detect
-        - path: rtsp://admin:密码@192.168.1.103:554/Streaming/Channels/101
-          roles:
-            - record
-    detect:
-      width: 1280
-      height: 720
-      fps: 5 # 监控分析 5fps 足够，没必要 25fps
-    objects:
-      track:
-        - person
-    snapshots:
-      enabled: true
+<span class="pl-ent">cameras</span>:
+  <span class="pl-c"><span class="pl-c">#</span> 示例1：通道/仓库（查人员闯入）—— 用子码流检测，省算力</span>
+  <span class="pl-ent">warehouse_01</span>:
+    <span class="pl-ent">ffmpeg</span>:
+      <span class="pl-ent">inputs</span>:
+        - <span class="pl-ent">path</span>: <span class="pl-s">rtsp://admin:密码@192.168.1.103:554/Streaming/Channels/102</span>
+          <span class="pl-ent">roles</span>:
+            - <span class="pl-s">detect</span>
+        - <span class="pl-ent">path</span>: <span class="pl-s">rtsp://admin:密码@192.168.1.103:554/Streaming/Channels/101</span>
+          <span class="pl-ent">roles</span>:
+            - <span class="pl-s">record</span>
+    <span class="pl-ent">detect</span>:
+      <span class="pl-ent">width</span>: <span class="pl-c1">1280</span>
+      <span class="pl-ent">height</span>: <span class="pl-c1">720</span>
+      <span class="pl-ent">fps</span>: <span class="pl-c1">5</span> <span class="pl-c"><span class="pl-c">#</span> 监控分析 5fps 足够，没必要 25fps</span>
+    <span class="pl-ent">objects</span>:
+      <span class="pl-ent">track</span>:
+        - <span class="pl-s">person</span>
+    <span class="pl-ent">snapshots</span>:
+      <span class="pl-ent">enabled</span>: <span class="pl-c1">true</span>
 
-  # 示例2：重点工位（查玩手机）—— 直接用高清流抓拍
-  workstation_01:
-    ffmpeg:
-      inputs:
-        - path: rtsp://admin:密码@192.168.1.101:554/Streaming/Channels/101
-          roles:
-            - detect
-            - record
-    detect:
-      width: 1920
-      height: 1080
-      fps: 2
-    objects:
-      track:
-        - person
-    snapshots:
-      enabled: true
-</code></pre>
+  <span class="pl-c"><span class="pl-c">#</span> 示例2：重点工位（查玩手机）—— 直接用高清流抓拍</span>
+  <span class="pl-ent">workstation_01</span>:
+    <span class="pl-ent">ffmpeg</span>:
+      <span class="pl-ent">inputs</span>:
+        - <span class="pl-ent">path</span>: <span class="pl-s">rtsp://admin:密码@192.168.1.101:554/Streaming/Channels/101</span>
+          <span class="pl-ent">roles</span>:
+            - <span class="pl-s">detect</span>
+            - <span class="pl-s">record</span>
+    <span class="pl-ent">detect</span>:
+      <span class="pl-ent">width</span>: <span class="pl-c1">1920</span>
+      <span class="pl-ent">height</span>: <span class="pl-c1">1080</span>
+      <span class="pl-ent">fps</span>: <span class="pl-c1">2</span>
+    <span class="pl-ent">objects</span>:
+      <span class="pl-ent">track</span>:
+        - <span class="pl-s">person</span>
+    <span class="pl-ent">snapshots</span>:
+      <span class="pl-ent">enabled</span>: <span class="pl-c1">true</span></pre></div>
 <h3>2. 在 Web 界面画警戒区域（ROI）</h3>
 <ol>
 <li>修改完配置后重启 Frigate：
-<pre lang="bash" class="notranslate"><code class="notranslate">docker compose restart frigate
-</code></pre>
+<div class="highlight highlight-source-shell"><pre class="notranslate">docker compose restart frigate</pre></div>
 </li>
 <li>进入浏览器 <code class="notranslate">http://&lt;服务器IP&gt;:5000</code> -&gt; <strong>设置</strong> -&gt; <strong>配置编辑器 / 区域与遮罩（Masks &amp; Zones）</strong>，直接用鼠标在画面上点选多边形，画完点击保存即可，不需要手写坐标。</li>
 </ol>
@@ -226,8 +229,7 @@ cameras:
 <h2>第四步：落地“玩手机”与“烟火报警”</h2>
 <p>Frigate 默认模型已直接解决人员闯入和抓拍/录像留存，剩下两个专项需求这样接：</p>
 <h3>1. 拉取本地视觉大模型（专攻“玩手机”防误报）</h3>
-<pre lang="bash" class="notranslate"><code class="notranslate">docker exec -it ollama ollama pull qwen2.5vl:7b
-</code></pre>
+<div class="highlight highlight-source-shell"><pre class="notranslate">docker <span class="pl-c1">exec</span> -it ollama ollama pull qwen2.5vl:7b</pre></div>
 <ul>
 <li><strong>实现逻辑</strong>：工位摄像头检测到 <code class="notranslate">person</code> 停留超过设定秒数时，Frigate 会往 MQTT 发一条事件消息；写一个轻量的 Python 脚本订阅该 MQTT 主题，自动拉取 Frigate 的高清抓拍图发给 <code class="notranslate">http://localhost:11434/api/generate</code>（提示词：“判断图中工人是否正在手持或低头看手机，只回答是或否”）。确认后再推送到企业微信或触发 IP 音柱喊话，准确率远高于纯 YOLO 模型。</li>
 <li><strong>验证标准</strong>：执行 <code class="notranslate">docker exec -it ollama ollama list</code>，能看到 <code class="notranslate">qwen2.5vl:7b</code> 已就绪。</li>
@@ -263,7 +265,7 @@ if(""!=""){
 </script></div>
 </body>
 <script>
-var IconList={'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8zM8 0a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0V.75A.75.75 0 018 0zm0 13a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 018 13zM2.343 2.343a.75.75 0 011.061 0l1.06 1.061a.75.75 0 01-1.06 1.06l-1.06-1.06a.75.75 0 010-1.06zm9.193 9.193a.75.75 0 011.06 0l1.061 1.06a.75.75 0 01-1.06 1.061l-1.061-1.06a.75.75 0 010-1.061zM16 8a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 0116 8zM3 8a.75.75 0 01-.75.75H.75a.75.75 0 010-1.5h1.5A.75.75 0 013 8zm10.657-5.657a.75.75 0 010 1.061l-1.061 1.06a.75.75 0 11-1.06-1.06l1.06-1.06a.75.75 0 011.06 0zm-9.193 9.193a.75.75 0 010 1.06l-1.06 1.061a.75.75 0 11-1.061-1.06l1.06-1.061a.75.75 0 011.061 0z', 'moon': 'M9.598 1.591a.75.75 0 01.785-.175 7 7 0 11-8.967 8.967.75.75 0 01.961-.96 5.5 5.5 0 007.046-7.046.75.75 0 01.175-.786zm1.616 1.945a7 7 0 01-7.678 7.678 5.5 5.5 0 107.678-7.678z', 'sync': 'M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z', 'home': 'M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Zm1.25 1.171a.25.25 0 0 0-.312 0l-5.25 4.2a.25.25 0 0 0-.094.196v7.019c0 .138.112.25.25.25H5.5V8.25a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75v5.25h2.75a.25.25 0 0 0 .25-.25V6.23a.25.25 0 0 0-.094-.195Z', 'github': 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z'};
+var IconList={'sun': 'M8 10.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5zM8 12a4 4 0 100-8 4 4 0 000 8zM8 0a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0V.75A.75.75 0 018 0zm0 13a.75.75 0 01.75.75v1.5a.75.75 0 01-1.5 0v-1.5A.75.75 0 018 13zM2.343 2.343a.75.75 0 011.061 0l1.06 1.061a.75.75 0 01-1.06 1.06l-1.06-1.06a.75.75 0 010-1.06zm9.193 9.193a.75.75 0 011.06 0l1.061 1.06a.75.75 0 01-1.06 1.061l-1.061-1.06a.75.75 0 010-1.061zM16 8a.75.75 0 01-.75.75h-1.5a.75.75 0 010-1.5h1.5A.75.75 0 0116 8zM3 8a.75.75 0 01-.75.75H.75a.75.75 0 010-1.5h1.5A.75.75 0 013 8zm10.657-5.657a.75.75 0 010 1.061l-1.061 1.06a.75.75 0 11-1.06-1.06l1.06-1.06a.75.75 0 011.06 0zm-9.193 9.193a.75.75 0 010 1.06l-1.06 1.061a.75.75 0 11-1.061-1.06l1.06-1.061a.75.75 0 011.061 0z', 'moon': 'M9.598 1.591a.75.75 0 01.785-.175 7 7 0 11-8.967 8.967.75.75 0 01.961-.96 5.5 5.5 0 007.046-7.046.75.75 0 01.175-.786zm1.616 1.945a7 7 0 01-7.678 7.678 5.5 5.5 0 107.678-7.678z', 'sync': 'M1.705 8.005a.75.75 0 0 1 .834.656 5.5 5.5 0 0 0 9.592 2.97l-1.204-1.204a.25.25 0 0 1 .177-.427h3.646a.25.25 0 0 1 .25.25v3.646a.25.25 0 0 1-.427.177l-1.38-1.38A7.002 7.002 0 0 1 1.05 8.84a.75.75 0 0 1 .656-.834ZM8 2.5a5.487 5.487 0 0 0-4.131 1.869l1.204 1.204A.25.25 0 0 1 4.896 6H1.25A.25.25 0 0 1 1 5.75V2.104a.25.25 0 0 1 .427-.177l1.38 1.38A7.002 7.002 0 0 1 14.95 7.16a.75.75 0 0 1-1.49.178A5.5 5.5 0 0 0 8 2.5Z', 'home': 'M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Zm1.25 1.171a.25.25 0 0 0-.312 0l-5.25 4.2a.25.25 0 0 0-.094.196v7.019c0 .138.112.25.25.25H5.5V8.25a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75v5.25h2.75a.25.25 0 0 0 .25-.25V6.23a.25.25 0 0 0-.094-.195Z', 'github': 'M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z', 'copy': 'M0 6.75C0 5.784.784 5 1.75 5h1.5a.75.75 0 0 1 0 1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5a.75.75 0 0 1 1.5 0v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25Z M5 1.75C5 .784 5.784 0 6.75 0h7.5C15.216 0 16 .784 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .138.112.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25Z', 'check': 'M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z'};
 var utterancesLoad=0;
 
 let themeSettings={
@@ -337,7 +339,70 @@ function iFrameLoading(){
     }
 }
 
+document.addEventListener('DOMContentLoaded', () => {
+    const createClipboardHTML = (codeContent, additionalClasses = '') => `
+        <pre class="notranslate"><code class="notranslate">${codeContent}</code></pre>
+        <div class="clipboard-container position-absolute right-0 top-0 ${additionalClasses}">
+            <clipboard-copy class="ClipboardButton btn m-2 p-0" role="button" style="display: inherit;">
+                <svg height="16" width="16" class="octicon octicon-copy m-2"><path d="${IconList["copy"]}"></path></svg>
+                <svg height="16" width="16" class="octicon octicon-check color-fg-success m-2 d-none"><path d="${IconList["check"]}"></path></svg>
+            </clipboard-copy>
+            <div class="copy-feedback">Copied!</div>
+        </div>
+    `;
 
+    const handleCodeElements = (selector = '') => {
+        document.querySelectorAll(selector).forEach(codeElement => {
+            const codeContent = codeElement.innerHTML;
+            const newStructure = document.createElement('div');
+            newStructure.className = 'snippet-clipboard-content position-relative overflow-auto';
+            newStructure.innerHTML = createClipboardHTML(codeContent);
+
+            const parentElement = codeElement.parentElement;
+            if (selector.includes('highlight')) {
+                parentElement.insertBefore(newStructure, codeElement.nextSibling);
+                parentElement.removeChild(codeElement);
+            } else {
+                parentElement.parentElement.replaceChild(newStructure, parentElement);
+            }
+        });
+    };
+
+    handleCodeElements('pre.notranslate > code.notranslate');
+    handleCodeElements('div.highlight > pre.notranslate');
+
+    let currentFeedback = null;
+    document.querySelectorAll('clipboard-copy').forEach(copyButton => {
+        copyButton.addEventListener('click', () => {
+            const codeContent = copyButton.closest('.snippet-clipboard-content').innerText;
+            const tempTextArea = document.createElement('textarea');
+            tempTextArea.value = codeContent;
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempTextArea);
+
+            const copyIcon = copyButton.querySelector('.octicon-copy');
+            const checkIcon = copyButton.querySelector('.octicon-check');
+            const copyFeedback = copyButton.nextElementSibling;
+
+            if (currentFeedback && currentFeedback !== copyFeedback) {currentFeedback.style.display = 'none';}
+            currentFeedback = copyFeedback;
+
+            copyIcon.classList.add('d-none');
+            checkIcon.classList.remove('d-none');
+            copyFeedback.style.display = 'block';
+            copyButton.style.borderColor = 'var(--color-success-fg)';
+
+            setTimeout(() => {
+                copyIcon.classList.remove('d-none');
+                checkIcon.classList.add('d-none');
+                copyFeedback.style.display = 'none';
+                copyButton.style.borderColor = '';
+            }, 2000);
+        });
+    });
+});
 
 </script>
 <script src='https://blog.meekdai.com/Gmeek/plugins/GmeekTOC.js'></script><script src='https://blog.meekdai.com/Gmeek/plugins/lightbox.js'></script>
